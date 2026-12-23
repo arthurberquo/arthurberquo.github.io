@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cache semântico | Arthur Berquó</title>
+<meta name="description" content="Quantas chamadas podemos evitar dentro do limite de erros?">
+<link rel="canonical" href="https://arthurberquo.github.io/pt/semantic-cache.html">
+<link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/semantic-cache.html">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/semantic-cache.html">
+<meta property="og:title" content="Cache semântico | Arthur Berquó">
+<meta property="og:description" content="Quantas chamadas podemos evitar dentro do limite de erros?">
+<meta property="og:url" content="https://arthurberquo.github.io/pt/semantic-cache.html">
+<meta property="og:image" content="https://arthurberquo.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="index.html"><b>AB</b> Arthur Berquó</a>
+<nav><a href="index.html#data">Dados</a><a href="index.html#projects">IA</a><a href="index.html#contact">Contato</a>
+<a class="language" href="../semantic-cache.html" hreflang="en">EN</a></nav></header>
+<main>
+<article><a href="index.html#projects">← Todos os projetos</a>
+<small>Arthur Berquó / NumPy · SQLite · FastAPI</small>
+
+<h1>Cache semântico</h1><p class="question">Quantas chamadas podemos evitar dentro do limite de erros?</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/semantic-cache">Ver código ↗</a></div>
+<div class="detail"><div>
+<h2>Decisão de engenharia</h2><p>Escolhi o limiar de similaridade nos dados de treino pela proporção de respostas incorretas sobre todos os pedidos.</p><div class="path">Embeddings → NumPy → SQLite</div>
+
+<h2>Resultados e limites</h2><p>O limiar mais alto reduziu erros e economizou menos chamadas. O teste usou perguntas bancárias. Outros temas exigem nova calibração.</p></div><div>
+<div class="demo">
+<h2>Limiar de similaridade · erros e chamadas evitadas</h2><div class="options">
+<button type="button" data-value="4,1% incorretas · 56,8% evitadas" aria-pressed="true">0,90</button>
+<button type="button" data-value="1,0% incorretas · 32,7% evitadas" aria-pressed="false">0,94</button></div>
+<output aria-live="polite">4,1% incorretas · 56,8% evitadas</output></div></div></div>
+<a href="evals-from-logs.html">Próximo projeto · Avaliações a partir de logs →</a></article></main>
+
+<footer id="contact"><div><small>Contato</small>
+<h2>Vamos conversar sobre seu projeto?</h2>
+<a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a></div></footer>
+</div></body></html>

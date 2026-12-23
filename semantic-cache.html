@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Semantic cache | Arthur Berquó</title>
+<meta name="description" content="How many model calls can a cache skip within an error budget?">
+<link rel="canonical" href="https://arthurberquo.github.io/semantic-cache.html">
+<link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/semantic-cache.html">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/semantic-cache.html">
+<meta property="og:title" content="Semantic cache | Arthur Berquó">
+<meta property="og:description" content="How many model calls can a cache skip within an error budget?">
+<meta property="og:url" content="https://arthurberquo.github.io/semantic-cache.html">
+<meta property="og:image" content="https://arthurberquo.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="index.html"><b>AB</b> Arthur Berquó</a>
+<nav><a href="index.html#data">Data</a><a href="index.html#projects">AI</a><a href="index.html#contact">Contact</a>
+<a class="language" href="pt/semantic-cache.html" hreflang="pt-BR">PT</a></nav></header>
+<main>
+<article><a href="index.html#projects">← All projects</a>
+<small>Arthur Berquó / NumPy · SQLite · FastAPI</small>
+
+<h1>Semantic cache</h1><p class="question">How many model calls can a cache skip within an error budget?</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/semantic-cache">View code ↗</a></div>
+<div class="detail"><div>
+<h2>Engineering decision</h2><p>I chose the similarity threshold on training data using the share of all requests answered incorrectly.</p><div class="path">Embeddings → NumPy → SQLite</div>
+
+<h2>Results and limits</h2><p>The higher threshold reduced errors but saved fewer calls. Banking questions informed the test. Other domains need new calibration.</p></div><div>
+<div class="demo">
+<h2>Similarity threshold · errors and avoided calls</h2><div class="options">
+<button type="button" data-value="4.1% incorrect · 56.8% avoided" aria-pressed="true">0.90</button>
+<button type="button" data-value="1.0% incorrect · 32.7% avoided" aria-pressed="false">0.94</button></div>
+<output aria-live="polite">4.1% incorrect · 56.8% avoided</output></div></div></div>
+<a href="evals-from-logs.html">Next project · Evaluations from logs →</a></article></main>
+
+<footer id="contact"><div><small>Contact</small>
+<h2>Let’s talk about your project.</h2>
+<a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Profile PDF ↓</a></div></footer>
+</div></body></html>

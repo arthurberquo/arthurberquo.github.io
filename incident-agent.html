@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crash recovery for an AI agent | Arthur Berquó</title>
+<meta name="description" content="Can an agent resume an investigation without opening the same ticket twice?">
+<link rel="canonical" href="https://arthurberquo.github.io/incident-agent.html">
+<link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/incident-agent.html">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/incident-agent.html">
+<meta property="og:title" content="Crash recovery for an AI agent | Arthur Berquó">
+<meta property="og:description" content="Can an agent resume an investigation without opening the same ticket twice?">
+<meta property="og:url" content="https://arthurberquo.github.io/incident-agent.html">
+<meta property="og:image" content="https://arthurberquo.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="index.html"><b>AB</b> Arthur Berquó</a>
+<nav><a href="index.html#data">Data</a><a href="index.html#projects">AI</a><a href="index.html#contact">Contact</a>
+<a class="language" href="pt/incident-agent.html" hreflang="pt-BR">PT</a></nav></header>
+<main>
+<article><a href="index.html#projects">← All projects</a>
+<small>Arthur Berquó / LangGraph · SQLite · DuckDB</small>
+
+<h1>Crash recovery for an AI agent</h1><p class="question">Can an agent resume an investigation without opening the same ticket twice?</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/incident-agent">View code ↗</a></div>
+<div class="detail"><div>
+<h2>Engineering decision</h2><p>I stored a receipt alongside each action. The agent checks it on restart and waits for human approval before quarantining flight records.</p><div class="path">ANAC → DuckDB → LangGraph → SQLite</div>
+
+<h2>Results and limits</h2><p>With saved state alone, 25 of 29 runs matched an uninterrupted run. The ledger fixed four duplicates. External services would need idempotency keys.</p></div><div>
+<div class="demo">
+<h2>Simulation · Move 4,000 flight records into quarantine?</h2><div class="options">
+<button type="button" data-value="Move recorded. On restart, the agent skips this action." aria-pressed="true">Approve</button>
+<button type="button" data-value="Nothing moved. The agent waits for a new plan." aria-pressed="false">Reject</button></div>
+<output aria-live="polite">Move recorded. On restart, the agent skips this action.</output></div></div></div>
+<a href="guarded-sql.html">Next project · Text-to-SQL guardrails →</a></article></main>
+
+<footer id="contact"><div><small>Contact</small>
+<h2>Let’s talk about your project.</h2>
+<a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Profile PDF ↓</a></div></footer>
+</div></body></html>
