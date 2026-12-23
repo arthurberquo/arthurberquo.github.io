@@ -1,112 +1,121 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Arthur Berquó, data and AI engineer</title>
-<meta name="description" content="Data and AI engineering projects by Arthur Berquó. Each one has a measured result, its limits and the code.">
-<link rel="canonical" href="https://arthurberquo.github.io/">
-<meta property="og:title" content="Arthur Berquó, data and AI engineer">
-<meta property="og:description" content="Projects with a measured result, its limits and the code.">
-<meta property="og:url" content="https://arthurberquo.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:image" content="https://arthurberquo.github.io/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffc933">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath fill='%230b1b3f' d='M0 0h4v4H0z'/%3E%3Cpath fill='%233f78b5' d='M1 0h2v4H1zM0 1h4v2H0z'/%3E%3Cpath fill='%23ffc933' d='M1 1h2v2H1z'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script src="figures.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arthur Berquó, AI engineer</title>
+  <meta name="description" content="Six AI engineering projects by Arthur Berquó: search, agents, guardrails, caching, evaluation and fine-tuning. Each one is measured.">
+  <link rel="canonical" href="https://arthurberquo.github.io/">
+  <meta property="og:title" content="Arthur Berquó, AI engineer">
+  <meta property="og:description" content="Six AI engineering projects, each with a measured result and its code.">
+  <meta property="og:url" content="https://arthurberquo.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://arthurberquo.github.io/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a5bd7'/%3E%3Cpath d='M9 23 16 9l7 14M12 18h8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#ai">Skip to projects</a>
+  <div class="page">
+    <header class="intro">
+      <h1>Arthur Berquó</h1>
+      <p class="role">AI and data engineer</p>
+      <p class="about">I build AI systems and measure whether they work. Here are six of them, each tested against a simpler option.</p>
+      <nav class="index" aria-label="Projects">
+        <ul>
+          <li><a href="#grounded-docs-rag">RAG with verified citations</a></li>
+          <li><a href="#incident-agent">Crash-safe AI agent</a></li>
+          <li><a href="#guarded-sql">Text-to-SQL with guardrails</a></li>
+          <li><a href="#semantic-cache">Semantic cache with an error limit</a></li>
+          <li><a href="#evals-from-logs">Evals built from logs</a></li>
+          <li><a href="#small-model-intents">LoRA fine-tuning on a laptop</a></li>
+        </ul>
+      </nav>
+      <ul class="links">
+        <li><a href="https://github.com/arthurberquo">GitHub</a></li>
+      </ul>
+    </header>
+    <main>
+      <article id="grounded-docs-rag">
+        <h2>RAG with verified citations</h2>
+        <p>Answers questions about the Delta Lake docs. Every claim carries a quote, and code drops the claim if the quote is not in the source.</p>
+        <table>
+          <caption>Questions with the right passage in the top 5</caption>
+          <tr><th scope="row">Vector search</th><td><span class="bar" style="--v:69.0"></span></td><td>69%</td></tr>
+          <tr><th scope="row">Keyword search</th><td><span class="bar" style="--v:79.0"></span></td><td>79%</td></tr>
+          <tr class="mine"><th scope="row">Keywords + vectors + reranker</th><td><span class="bar" style="--v:83.0"></span></td><td>83%</td></tr>
+        </table>
+        <div class="meta"><span>Python, BM25, embeddings, FastAPI, Claude</span><a href="https://github.com/arthurberquo/grounded-docs-rag" aria-label="Code of RAG with verified citations">View code</a></div>
+      </article>
 
-<header class="intro">
-  <h1>Arthur Berquó</h1>
-  <div class="intro-text">
-    <p class="lead">I am a data engineer building AI systems. Every finished project here has a number I measured, what it does not prove, and the code to check it.</p>
-    <p class="links"><a href="https://github.com/arthurberquo">GitHub profile</a> <a href="https://github.com/auledata-ai">Project code</a></p>
+      <article id="incident-agent">
+        <h2>Crash-safe AI agent</h2>
+        <p>Investigates a broken data load, asks a person before any risky action, and continues after a crash without doing anything twice.</p>
+        <table>
+          <caption>Runs that end correctly after being killed</caption>
+          <tr><th scope="row">Saved state only</th><td><span class="bar" style="--v:86.2"></span></td><td>25 of 29</td></tr>
+          <tr class="mine"><th scope="row">Saved state + action ledger</th><td><span class="bar" style="--v:100.0"></span></td><td>29 of 29</td></tr>
+        </table>
+        <div class="meta"><span>LangGraph, DuckDB, SQLite, Claude</span><a href="https://github.com/arthurberquo/incident-agent" aria-label="Code of Crash-safe AI agent">View code</a></div>
+      </article>
+
+      <article id="guarded-sql">
+        <h2>Text-to-SQL with guardrails</h2>
+        <p>Turns a question about Brazilian flights into SQL. The query is parsed and checked before it reaches the database.</p>
+        <table>
+          <caption>Attacks stopped</caption>
+          <tr><th scope="row">Forbidden word filter</th><td><span class="bar" style="--v:58.1"></span></td><td>25 of 43</td></tr>
+          <tr class="mine"><th scope="row">Parsed query guard</th><td><span class="bar" style="--v:100.0"></span></td><td>43 of 43</td></tr>
+        </table>
+        <div class="meta"><span>sqlglot, DuckDB, FastAPI, Claude</span><a href="https://github.com/arthurberquo/guarded-sql" aria-label="Code of Text-to-SQL with guardrails">View code</a></div>
+      </article>
+
+      <article id="semantic-cache">
+        <h2>Semantic cache with an error limit</h2>
+        <p>Reuses an answer when a new question means the same. Its threshold comes from a limit on wrong answers, and it still avoids 33% of model calls.</p>
+        <table>
+          <caption>Requests answered wrong (lower is better)</caption>
+          <tr><th scope="row">Common threshold, 0.90</th><td><span class="bar" style="--v:82.0"></span></td><td>4.1%</td></tr>
+          <tr class="mine"><th scope="row">Measured threshold, 0.94</th><td><span class="bar" style="--v:20.0"></span></td><td>1.0%</td></tr>
+        </table>
+        <div class="meta"><span>Embeddings, NumPy, SQLite, FastAPI</span><a href="https://github.com/arthurberquo/semantic-cache" aria-label="Code of Semantic cache with an error limit">View code</a></div>
+      </article>
+
+      <article id="evals-from-logs">
+        <h2>Evals built from logs</h2>
+        <p>Groups logged questions so that rare topics get tested too, then blocks a release when it breaks more than luck would explain.</p>
+        <table>
+          <caption>Broken releases blocked, with 100 test cases</caption>
+          <tr><th scope="row">Random sample</th><td><span class="bar" style="--v:60.0"></span></td><td>24 of 40</td></tr>
+          <tr class="mine"><th scope="row">Clustered selection</th><td><span class="bar" style="--v:67.5"></span></td><td>27 of 40</td></tr>
+        </table>
+        <div class="meta"><span>scikit-learn, embeddings, Claude</span><a href="https://github.com/arthurberquo/evals-from-logs" aria-label="Code of Evals built from logs">View code</a></div>
+      </article>
+
+      <article id="small-model-intents">
+        <h2>LoRA fine-tuning on a laptop</h2>
+        <p>Trains a 135M parameter model with LoRA to recognize 77 kinds of bank question, then compares it with a much simpler method. The simple one won, and answers about 20 times faster.</p>
+        <table>
+          <caption>Questions classified correctly</caption>
+          <tr><th scope="row">Before training</th><td><span class="bar" style="--v:19.0"></span></td><td>19%</td></tr>
+          <tr><th scope="row">Embeddings + logistic regression</th><td><span class="bar" style="--v:90.0"></span></td><td>90%</td></tr>
+          <tr class="mine"><th scope="row">After LoRA</th><td><span class="bar" style="--v:85.0"></span></td><td>85%</td></tr>
+        </table>
+        <div class="meta"><span>PyTorch, Transformers, PEFT</span><a href="https://github.com/arthurberquo/small-model-intents" aria-label="Code of LoRA fine-tuning on a laptop">View code</a></div>
+      </article>
+    </main>
   </div>
-</header>
-
-<figure class="year">
-  <div class="field">
-    <canvas id="hours" width="366" height="24" role="img" aria-label="Every hour of 2024 on a power grid, colored by carbon intensity. In California, the hours around noon are the cleanest all year."></canvas>
-    <ol class="clock" aria-hidden="true"><li>midnight</li><li>6 am</li><li>noon</li><li>6 pm</li></ol>
-    <p id="hour" class="hour" hidden></p>
-  </div>
-  <ol class="months" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Oct</li><li>Nov</li><li>Dec</li></ol>
-  <figcaption>
-    <p id="year-caption">Every hour of 2024 on the power grid of California, from my study of the <a href="#clean-hour">cleanest hour to use electricity</a>. The bright band is the sun.</p>
-    <div class="controls">
-      <div class="regions" role="group" aria-label="Power grid" id="regions"></div>
-      <p class="scale"><span>480 g of CO₂ per kWh</span><i></i><span>0</span></p>
-    </div>
-  </figcaption>
-</figure>
-
-<main>
-  <section id="ai" aria-labelledby="ai-title">
-    <h2 id="ai-title">AI engineering</h2>
-    <div class="pair">
-
-      <article class="poster sky">
-        <h3>The cheapest Claude model beat every local one</h3>
-        <div class="figure" id="bench" role="img" aria-label="Eleven tasks per model. Claude Haiku 4.5 and Claude Sonnet 5 passed 11, Claude Opus 5 and Qwen3 8B with thinking passed 10, Qwen3 8B and Llama 3.1 8B passed 9."></div>
-        <p>Six setups solved 11 SQL, pandas and data quality tasks, graded by running the code. A cross is a failed task. Haiku passed them all for less than one cent.</p>
-        <p class="limit"><b>What it does not prove:</b> with 11 tasks and one run each, small gaps may be noise.</p>
-        <p class="more"><a href="https://github.com/auledata-ai/ai-engineer-journey/tree/main/de_bench">See the benchmark</a></p>
-      </article>
-
-      <article class="poster night">
-        <h3>A second model made the code worse, all four times</h3>
-        <div class="figure" id="review" role="img" aria-label="Tasks passed before and after review. Qwen reviewed by Llama went from 9 to 5, Qwen reviewed by Sonnet from 9 to 8, Haiku reviewed by Llama from 11 to 9, Haiku reviewed by Sonnet from 11 to 10."></div>
-        <p>One model wrote code and another corrected it. Every pair ended with fewer working solutions than it started with.</p>
-        <p class="limit"><b>What it does not prove:</b> the reviewers could not run the code. With that tool, the result could change.</p>
-        <p class="more"><a href="https://github.com/auledata-ai/ai-engineer-journey/tree/main/gen_review">See the experiment</a></p>
-      </article>
-    </div>
-
-    <article class="next">
-      <h3>In progress: search that shows its sources</h3>
-      <p>Question answering over the Delta Lake docs. It combines keyword and vector search, and drops any claim whose quote is not in the source it cites.</p>
-    </article>
-  </section>
-
-  <section aria-labelledby="data-title">
-    <h2 id="data-title">Data engineering</h2>
-
-    <article class="poster sun wide" id="clean-hour">
-      <div class="words">
-        <h3>In the US Midwest, the cleanest hour moved from 3 am to 2 pm</h3>
-        <p>Solar power now carves out the middle of the day, while the nights got dirtier. A Databricks pipeline tracks 12 power grids in Brazil and the United States, hour by hour, over three years and 19 million rows.</p>
-        <p class="limit"><b>What it does not prove:</b> it uses global median emission factors, not measurements from each plant.</p>
-        <p class="more"><a href="https://github.com/auledata-ai/hora-limpa">See the study</a> (in Portuguese)</p>
-      </div>
-      <div class="figure" id="midwest" role="img" aria-label="Average carbon intensity by hour of the day in the US Midwest. In 2023 the lowest point was 398 grams at 3 am. In 2025 it was 395 grams at 2 pm."></div>
-    </article>
-
-    <div class="pair">
-      <article class="poster night">
-        <h3>The most absurd medicine prices look like typing errors</h3>
-        <div class="figure" id="prices" role="img" aria-label="288 purchases priced above 1,000 times the median. 204 of them list a quantity of 1."></div>
-        <p>These are the 288 public purchases priced above 1,000 times the median. The yellow ones list a quantity of 1, as if the whole order were a single unit. In all 572,000 purchases, only 0.5% do.</p>
-        <p class="limit"><b>What it does not prove:</b> paying above the median can be legitimate. The study does not point to wrongdoing.</p>
-        <p class="more"><a href="https://auledata-ai.github.io/precos-medicamentos-brasil/">Open the dashboard</a> (in Portuguese)</p>
-      </article>
-
-      <article class="poster sky">
-        <h3>Towns with less sewage coverage have more hospital stays</h3>
-        <div class="figure" id="towns" role="img" aria-label="5,545 Brazilian towns by sewage coverage and hospital admissions. The average falls from about 308 per 100,000 people in the least covered tenth to 34 in the most covered, with wide variation between towns."></div>
-        <p>Each dot is one of 5,545 Brazilian towns in 2024. The line is the rate for each tenth of them, for diseases linked to poor sanitation.</p>
-        <p class="limit"><b>What it does not prove:</b> cause. The dots are spread out, and the correlation is only −0.14.</p>
-        <p class="more"><a href="https://auledata-ai.github.io/saneamento-saude-brasil/">Open the study</a> (in Portuguese)</p>
-      </article>
-    </div>
-  </section>
-</main>
-
-<footer><p>Every figure on this page is drawn from the data of its project. <a href="https://github.com/arthurberquo/arthurberquo.github.io">See how</a></p></footer>
+  <script>
+    const links = new Map([...document.querySelectorAll(".index a")].map((a) => [a.hash.slice(1), a]));
+    const articles = [...document.querySelectorAll("article")];
+    const mark = () => {
+      const atEnd = innerHeight + scrollY >= document.body.scrollHeight - 4;
+      const current = atEnd ? articles.at(-1) : articles.findLast((a) => a.getBoundingClientRect().top < innerHeight / 3) ?? articles[0];
+      links.forEach((link, id) => id === current.id ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+    };
+    addEventListener("scroll", mark, { passive: true });
+    mark();
+  </script>
 </body>
 </html>
