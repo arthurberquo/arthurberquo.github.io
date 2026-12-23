@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recuperação de um agente de IA | Arthur Berquó</title>
+<meta name="description" content="Um agente consegue retomar uma investigação sem duplicar chamados?">
+<link rel="canonical" href="https://arthurberquo.github.io/pt/incident-agent.html">
+<link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/incident-agent.html">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/incident-agent.html">
+<meta property="og:title" content="Recuperação de um agente de IA | Arthur Berquó">
+<meta property="og:description" content="Um agente consegue retomar uma investigação sem duplicar chamados?">
+<meta property="og:url" content="https://arthurberquo.github.io/pt/incident-agent.html">
+<meta property="og:image" content="https://arthurberquo.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="index.html"><b>AB</b> Arthur Berquó</a>
+<nav><a href="index.html#data">Dados</a><a href="index.html#projects">IA</a><a href="index.html#contact">Contato</a>
+<a class="language" href="../incident-agent.html" hreflang="en">EN</a></nav></header>
+<main>
+<article><a href="index.html#projects">← Todos os projetos</a>
+<small>Arthur Berquó / LangGraph · SQLite · DuckDB</small>
+
+<h1>Recuperação de um agente de IA</h1><p class="question">Um agente consegue retomar uma investigação sem duplicar chamados?</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/incident-agent">Ver código ↗</a></div>
+<div class="detail"><div>
+<h2>Decisão de engenharia</h2><p>Gravei um comprovante junto a cada ação. O agente consulta esse registro ao reiniciar e aguarda aprovação humana para isolar os voos.</p><div class="path">ANAC → DuckDB → LangGraph → SQLite</div>
+
+<h2>Resultados e limites</h2><p>Só com estado salvo, 25 de 29 execuções reproduziram o resultado esperado. O registro eliminou quatro duplicações. Serviços externos precisariam de chaves de idempotência.</p></div><div>
+<div class="demo">
+<h2>Simulação · Isolar 4.000 registros de voo?</h2><div class="options">
+<button type="button" data-value="Ação registrada. Ao reiniciar, o agente pula esta etapa." aria-pressed="true">Aprovar</button>
+<button type="button" data-value="Nenhum registro movido. O agente aguarda outro plano." aria-pressed="false">Recusar</button></div>
+<output aria-live="polite">Ação registrada. Ao reiniciar, o agente pula esta etapa.</output></div></div></div>
+<a href="guarded-sql.html">Próximo projeto · Controles para texto em SQL →</a></article></main>
+
+<footer id="contact"><div><small>Contato</small>
+<h2>Vamos conversar sobre seu projeto?</h2>
+<a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a></div></footer>
+</div></body></html>

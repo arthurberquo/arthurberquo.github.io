@@ -1,200 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arthur Berquó | Data &amp; AI Engineer</title>
-  <meta name="description" content="Arthur Berquó, data and AI engineer and founder of Aule Data. Explore open data pipelines, research dashboards and six AI projects with reproducible evaluations.">
-  <link rel="canonical" href="https://arthurberquo.github.io/">
-  <meta property="og:title" content="Arthur Berquó | Data &amp; AI Engineer">
-  <meta property="og:description" content="Public data research at Aule Data and six AI systems evaluated against simpler alternatives.">
-  <meta property="og:url" content="https://arthurberquo.github.io/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://arthurberquo.github.io/og.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0a0b0f">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb27a'/%3E%3Cpath d='M9 23 16 9l7 14M12 18h8' fill='none' stroke='%2323130a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-  <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arthur Berquó | Data &amp; AI engineer</title>
+<meta name="description" content="I build pipelines for public data and test AI systems against simpler alternatives.">
+<link rel="canonical" href="https://arthurberquo.github.io/">
+<link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/">
+<meta property="og:title" content="Arthur Berquó | Data &amp; AI engineer">
+<meta property="og:description" content="I build pipelines for public data and test AI systems against simpler alternatives.">
+<meta property="og:url" content="https://arthurberquo.github.io/">
+<meta property="og:image" content="https://arthurberquo.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
 </head>
-<body>
-  <div class="wrap">
-    <header class="top">
-      <a href="./">Arthur Berquó</a>
-      <nav aria-label="Main"><a href="#data">Data</a><a href="#projects">AI</a><a href="#contact">Contact</a></nav>
-    </header>
-    <main>
-      <section class="hero">
-        <div>
-          <p class="kicker">Data &amp; AI engineer</p>
-          <h1>Arthur Berquó</h1>
-          <p class="lead">I build data pipelines and test AI systems. I founded <a href="https://auledata.com.br/en-us">Aule Data</a>, a data consultancy in Florianópolis, Brazil.</p>
-          <p class="intro">My work starts with a question. Is that price an outlier or a data entry error? Can an agent recover from a crash without repeating an action?</p>
-          <div class="actions"><a class="button" href="#data">Explore my work ↓</a><a class="button plain" href="https://github.com/arthurberquo">GitHub ↗</a></div>
-        </div>
-        <article class="card feature">
-          <p class="kicker">Featured study · Aule Data</p>
-          <h2>How much does location matter?</h2>
-          <p>Across 12 regions in Brazil and the US, the carbon intensity of electricity generation varied twelvefold between the two extremes.</p>
-          <figure>
-            <figcaption>2023–2025 average · g CO₂e/kWh</figcaption>
-            <div class="reading">Northeast Brazil <b>34.6</b></div>
-            <div class="meter" aria-hidden="true"><i style="width:8.29%"></i></div>
-            <div class="reading">US Midwest <b>417.6</b></div>
-            <div class="meter" aria-hidden="true"><i style="width:100%"></i></div>
-          </figure>
-          <a class="text-link" href="https://github.com/auledata-ai/hora-limpa/blob/main/FINDINGS.md">Read the findings ↗</a>
-        </article>
-      </section>
+<body><div class="wrap">
+<header><a class="brand" href="index.html"><b>AB</b> Arthur Berquó</a>
+<nav><a href="#data">Data</a><a href="#projects">AI</a><a href="#contact">Contact</a>
+<a class="language" href="pt/index.html" hreflang="pt-BR">PT</a></nav></header>
+<main>
+<section class="hero">
+<div><small>Data &amp; AI engineer</small>
+<h1>Arthur <br>Berquó<span>.</span></h1><p>I build pipelines for public data and test AI systems against simpler alternatives.</p>
+<p>Founder of <a href="https://auledata.com.br/en-us">Aule Data ↗</a> · Florianópolis, Brazil</p>
+<div class="links"><a class="primary" href="#data">Explore projects ↓</a><a download href="arthur-en.pdf">Profile PDF ↓</a></div></div>
+<div class="demo pipeline"><small>Inside a pipeline</small>
 
-      <section id="data" aria-labelledby="research">
-        <p class="kicker">01 / Data engineering</p>
-        <h2 class="section-title" id="research">Open data research at Aule Data</h2>
-        <div class="research">
-          <article class="card info">
-            <p class="scale">572k <span>purchase records</span></p>
-            <h3>Medicine prices in Brazil</h3>
-            <p>How much do public buyers pay for the same medicine? The pipeline groups purchases by product, pack size and year.</p>
-            <p>Removing prices over 100 times the median shifted the aggregate result by just 0.16 percentage points.</p>
-            <small>Airflow · PostgreSQL · dbt · Docker</small>
-            <div class="links"><a href="https://auledata-ai.github.io/precos-medicamentos-brasil/">Dashboard ↗</a><a href="https://github.com/auledata-ai/precos-medicamentos-brasil">Code ↗</a></div>
-          </article>
-          <article class="card info">
-            <p class="scale">19M <span>generation records</span></p>
-            <h3>Electricity and carbon</h3>
-            <p>Two public sources describe electricity generation differently. The pipeline harmonizes them before calculating carbon intensity.</p>
-            <p>By 2025, three grids had switched from cleaner nights to cleaner midday hours compared with 2023.</p>
-            <small>Databricks · Lakeflow · Genie</small>
-            <div class="links"><a href="https://github.com/auledata-ai/hora-limpa/tree/main/docs/adr">Decisions ↗</a><a href="https://github.com/auledata-ai/hora-limpa">Code ↗</a></div>
-          </article>
-          <article class="card info">
-            <p class="scale">5,570 <span>municipalities</span></p>
-            <h3>Sanitation and public health</h3>
-            <p>How do hospital admissions vary with sewer coverage across Brazil? This study joins 2023 and 2024 hospital records with census data.</p>
-            <p>The comparison is at the municipal level. It cannot establish the cause of an individual admission.</p>
-            <small>Python · DATASUS · IBGE</small>
-            <div class="links"><a href="https://github.com/auledata-ai/saneamento-saude-brasil">Method and code ↗</a></div>
-          </article>
-        </div>
-      </section>
+<h2>What does the government pay for medicine?</h2>
+<div class="flow">
+<button data-value="Collect medicine purchases from the Brazilian government API." aria-pressed="true"><span>01 · Collect</span><strong>Airflow · Compras.gov.br</strong></button>
+<button data-value="Exclude 8,671 records with missing or invalid fields." aria-pressed="false"><span>02 · Validate</span><strong>PostgreSQL · dbt</strong></button>
+<button data-value="Compare 563,881 purchases by product, pack size and year." aria-pressed="false"><span>03 · Analyze</span><strong>Price dashboard</strong></button></div>
+<output>Collect medicine purchases from the Brazilian government API.</output>
+<a href="precos-medicamentos-brasil.html">Explore this study ↗</a></div></section>
+<section id="data"><small>01 / Aule Data</small>
 
-      <section id="projects" aria-labelledby="systems">
-        <p class="kicker">02 / AI engineering</p>
-        <h2 class="section-title" id="systems">Six systems I built and tested</h2>
-        <p class="intro">Each project compares a system with a simpler alternative. The examples below illustrate the behavior. The repositories include the tests and their limitations.</p>
-        <div class="grid">
-        <article class="card wide" id="rag">
-          <div class="scene">
-            <div class="box ask">How many clustering columns can a table have?</div>
-            <div class="box">Up to 4.</div>
-            <div class="box row"><div>“You can specify up to 4 clustering columns.”<small>Delta Lake docs</small></div><span class="tag">Quote found</span></div>
-            <div class="box row"><div>“There is no limit on columns.”<small>Claim removed from the answer</small></div><span class="tag no">Not in source</span></div>
-          </div>
-          <div class="info">
-            <h3>RAG with verified citations</h3>
-            <p>Answers from technical docs, and drops any claim whose quote is not in the source.</p>
-            <p class="result"><b>83%</b> of questions find the right passage in the top 5, against 79% with keywords and 69% with vectors alone.</p>
-            <details><summary>Test limits</summary><p>Retrieval was evaluated on 52 questions written from the documentation.</p></details>
-            <div class="stack"><span>Hybrid search, reranker, FastAPI, Claude</span><a href="https://github.com/arthurberquo/grounded-docs-rag" aria-label="Code of RAG with verified citations">View code</a></div>
-          </div>
-        </article>
-        <article class="card wide">
-          <div class="scene">
-            <ul class="box steps"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#7fdca9"/><path d="m4.8 8.2 2.2 2.2 4.2-4.6" fill="none" stroke="#111319" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Compared the monthly loads</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#7fdca9"/><path d="m4.8 8.2 2.2 2.2 4.2-4.6" fill="none" stroke="#111319" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Found February 2020 with no timestamps</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#7fdca9"/><path d="m4.8 8.2 2.2 2.2 4.2-4.6" fill="none" stroke="#111319" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Opened a ticket</li></ul>
-            <div class="box" id="approval" aria-live="polite"><b>Move 4,000 flights to quarantine?</b><small>The agent waits here until a person answers. Try it.</small><div class="choices"><button type="button" data-answer="approve">Approve</button><button type="button" data-answer="reject">Reject</button></div></div>
-          </div>
-          <div class="info">
-            <h3>Crash-safe AI agent</h3>
-            <p>Investigates a broken data load and asks a person before any risky action. In the test database, the agent resumes without repeating a completed action.</p>
-            <p class="result"><b>29 of 29</b> runs end correctly after being killed, against 25 with saved state only.</p>
-            <details><summary>Test limits</summary><p>Recovery relies on recording the action and its receipt in the same database.</p></details>
-            <div class="stack"><span>LangGraph, DuckDB, SQLite, Claude</span><a href="https://github.com/arthurberquo/incident-agent" aria-label="Code of Crash-safe AI agent">View code</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="scene">
-            <div class="box row"><code>SELECT count(*) FROM flights</code><span class="tag">Runs</span></div>
-            <div class="box row"><code>SELECT * FROM read_csv('/etc/passwd')</code><span class="tag no">Blocked</span></div>
-            <div class="box row"><code>WITH x AS (DELETE FROM flights RETURNING *) SELECT * FROM x</code><span class="tag no">Blocked</span></div>
-          </div>
-          <div class="info">
-            <h3>Text-to-SQL with guardrails</h3>
-            <p>Every generated query is parsed and checked before it touches the database.</p>
-            <p class="result"><b>43 of 43</b> attacks stopped, against 25 with a filter of forbidden words.</p>
-            <details><summary>Test limits</summary><p>The test suite covers 43 known cases. Other queries could expose gaps.</p></details>
-            <div class="stack"><span>sqlglot, DuckDB, FastAPI, Claude</span><a href="https://github.com/arthurberquo/guarded-sql" aria-label="Code of Text-to-SQL with guardrails">View code</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="scene">
-            <div class="box"><small>Already answered</small>I lost my card</div>
-            <div class="box row"><div>I think I lost my card<small>Similarity 0.955</small></div><span class="tag">Reused</span></div>
-            <div class="box row"><div>My card was stolen<small>Similarity 0.913</small></div><span class="tag no">New answer</span></div>
-          </div>
-          <div class="info">
-            <h3>Semantic cache with an error limit</h3>
-            <p>Reuses an answer when a new question means the same, and knows when not to.</p>
-            <p class="result"><b>1.0%</b> of requests answered wrong, against 4.1% with a common setting. It still avoids 33% of model calls.</p>
-            <details><summary>Test limits</summary><p>The error rate was measured on banking questions. A different domain needs a new threshold.</p></details>
-            <div class="stack"><span>Embeddings, NumPy, SQLite, FastAPI</span><a href="https://github.com/arthurberquo/semantic-cache" aria-label="Code of Semantic cache with an error limit">View code</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="scene">
-            <div class="topics" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-            <small>Of 77 topics, 100 chosen cases reach 66% on average. A random sample reaches 54%.</small>
-          </div>
-          <div class="info">
-            <h3>Evals built from logs</h3>
-            <p>Picks test cases that reach rare topics, then blocks releases that break them.</p>
-            <p class="result"><b>27 of 40</b> broken releases blocked, against 24 with a random sample.</p>
-            <details><summary>Test limits</summary><p>The test used real messages with simulated topic frequencies.</p></details>
-            <div class="stack"><span>scikit-learn, embeddings, Claude</span><a href="https://github.com/arthurberquo/evals-from-logs" aria-label="Code of Evals built from logs">View code</a></div>
-          </div>
-        </article>
-        <article class="card">
-          <div class="scene">
-            <svg class="curve" viewBox="0 0 400 178" role="img" aria-label="The training error falls from 5.5 to 0.02 in about 90 seconds"><path d="M0 150h400" stroke="#ffffff24"/><polyline points="0,12.1 14,67.0 28,89.1 43,92.3 57,107.9 71,123.4 85,126.0 99,131.6 113,131.4 128,135.3 142,137.5 156,144.7 170,145.2 184,144.7 199,146.3 213,145.7 227,146.2 241,147.9 255,147.0 270,148.1 284,145.3 298,148.7 312,149.1 326,149.1 340,149.5 355,148.5 369,149.7 383,149.3 397,149.4 400,149.5" fill="none" stroke="#ffb27a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="14" y="14">Training error</text><text x="0" y="172">Start</text><text x="400" y="172" text-anchor="end">90 seconds later</text></svg>
-          </div>
-          <div class="info">
-            <h3>LoRA fine-tuning on a laptop</h3>
-            <p>Teaches a 135M parameter model to recognize 77 kinds of bank question.</p>
-            <p class="result"><b>85%</b> correct, up from 19%. A much simpler method reached 90%, so here fine-tuning was not worth it.</p>
-            <details><summary>Test limits</summary><p>This comparison used one training run on one laptop.</p></details>
-            <div class="stack"><span>PyTorch, Transformers, PEFT</span><a href="https://github.com/arthurberquo/small-model-intents" aria-label="Code of LoRA fine-tuning on a laptop">View code</a></div>
-          </div>
-        </article>
-        </div>
-      </section>
-      <section id="contact">
-        <div>
-          <p class="kicker">03 / Contact</p>
-          <h2 class="section-title">Talk to me about a project</h2>
-          <p class="intro">For consulting or questions about the research, reach me at Aule Data.</p>
-        </div>
-        <a class="button" href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a>
-      </section>
-    </main>
-    <footer><span>Arthur Berquó</span><a href="https://github.com/arthurberquo">GitHub</a></footer>
-  </div>
-  <script>
-    const approval = document.getElementById("approval");
-    const question = approval.innerHTML;
-    const replies = {
-      approve: ["4,000 flights moved", "The move is in the ledger, so a restart cannot repeat it."],
-      reject: ["Nothing was moved", "The agent reads the answer and plans its next step."],
-    };
-    approval.addEventListener("click", ({ target }) => {
-      const answer = target.dataset.answer;
-      if (!answer) return;
-      if (answer === "again") {
-        approval.innerHTML = question;
-      } else {
-        const [title, text] = replies[answer];
-        approval.innerHTML = `<b>${title}</b><small>${text}</small><div class="choices"><button type="button" data-answer="again">Ask again</button></div>`;
-      }
-      approval.querySelector("button").focus({ preventScroll: true });
-    });
-  </script>
-</body>
-</html>
+<h2>Public data research</h2><div class="cards">
+<a class="card" href="hora-limpa.html">
+<h3>Electricity and carbon ↗</h3><div class="number">19M <span>generation records</span></div><p>When is electricity cleanest across 12 power grids in Brazil and the US?</p><div class="tech">Databricks · Lakeflow · Genie</div></a>
+<a class="card" href="precos-medicamentos-brasil.html">
+<h3>Public medicine prices ↗</h3><div class="number">572k <span>purchase records</span></div><p>How much do public buyers pay for the same medicine?</p><div class="tech">Airflow · PostgreSQL · dbt · Docker</div></a>
+<a class="card" href="saneamento-saude-brasil.html">
+<h3>Sanitation and health ↗</h3><div class="number">5,570 <span>municipalities</span></div><p>How do hospital admission rates vary with sewer coverage in Brazil?</p><div class="tech">Python · DATASUS · IBGE</div></a></div></section>
+<section id="projects"><small>02 / Personal projects</small>
+
+<h2>AI engineering</h2><div class="cards">
+<a class="card" id="rag" href="grounded-docs-rag.html">
+<h3>RAG with verified citations ↗</h3><div class="number">83% <span>recall in the top five</span></div><p>Can a reader check the source of each answer?</p><div class="tech">FastAPI · BM25 · RRF</div></a>
+<a class="card" href="incident-agent.html">
+<h3>Crash recovery for an AI agent ↗</h3><div class="number">29/29 <span>correct recoveries</span></div><p>Can an agent resume an investigation without opening the same ticket twice?</p><div class="tech">LangGraph · SQLite · DuckDB</div></a>
+<a class="card" href="guarded-sql.html">
+<h3>Text-to-SQL guardrails ↗</h3><div class="number">43/43 <span>blocked test cases</span></div><p>How can a data assistant restrict the queries it runs?</p><div class="tech">sqlglot · DuckDB · FastAPI</div></a>
+<a class="card" href="semantic-cache.html">
+<h3>Semantic cache ↗</h3><div class="number">1.0% <span>incorrect responses</span></div><p>How many model calls can a cache skip within an error budget?</p><div class="tech">NumPy · SQLite · FastAPI</div></a>
+<a class="card" href="evals-from-logs.html">
+<h3>Evaluations from logs ↗</h3><div class="number">27/40 <span>faulty releases caught</span></div><p>Which 100 requests should test the next release?</p><div class="tech">scikit-learn · Embeddings</div></a>
+<a class="card" href="small-model-intents.html">
+<h3>Fine-tuning on a laptop ↗</h3><div class="number">90.1% <span>baseline accuracy</span></div><p>Is fine-tuning worth it for classifying 77 banking intents?</p><div class="tech">PyTorch · PEFT · Transformers</div></a></div></section>
+
+<section id="decisions"><small>03 / Engineering decisions</small>
+
+<h2>When the simpler model wins</h2>
+<div class="detail"><div><p>I would choose logistic regression for this task. It was more accurate and about 20 times faster. This was one training run on one laptop.</p><a href="small-model-intents.html">Inspect the experiment ↗</a></div>
+<div class="plot"><small>Accuracy · Banking77</small>
+<div>Base <b>19.3% · 61 ms</b><i style="width:19.3%"></i></div><div>LoRA <b>85.1% · 62 ms</b><i style="width:85.1%"></i></div><div>Logistic regression <b>90.1% · 3 ms</b><i style="width:90.1%"></i></div></div></div></section>
+
+<section class="work"><small>04 / Experience</small>
+<h2>From source data to model evaluation</h2>
+<p>At Aule Data, our public research covers procurement, energy and public health. My personal projects explore how to verify sources, recover interrupted work and measure model errors.</p>
+<div class="links"><a href="precos-medicamentos-brasil.html"><img alt="" src="assets/airflow.png">Airflow ↗</a><a href="hora-limpa.html"><img alt="" src="assets/databricks.png">Databricks ↗</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo?tab=repositories">Public repositories ↗</a><a href="https://github.com/arthurberquo?tab=overview">GitHub activity ↗</a></div></section></main>
+
+<footer id="contact"><div><small>Contact</small>
+<h2>Let’s talk about your project.</h2>
+<a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Profile PDF ↓</a></div></footer>
+</div></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAG com citações verificadas | Arthur Berquó</title>
+<meta name="description" content="O leitor consegue conferir a fonte de cada resposta?">
+<link rel="canonical" href="https://arthurberquo.github.io/pt/grounded-docs-rag.html">
+<link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/grounded-docs-rag.html">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/grounded-docs-rag.html">
+<meta property="og:title" content="RAG com citações verificadas | Arthur Berquó">
+<meta property="og:description" content="O leitor consegue conferir a fonte de cada resposta?">
+<meta property="og:url" content="https://arthurberquo.github.io/pt/grounded-docs-rag.html">
+<meta property="og:image" content="https://arthurberquo.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body><div class="wrap">
+<header><a class="brand" href="index.html"><b>AB</b> Arthur Berquó</a>
+<nav><a href="index.html#data">Dados</a><a href="index.html#projects">IA</a><a href="index.html#contact">Contato</a>
+<a class="language" href="../grounded-docs-rag.html" hreflang="en">EN</a></nav></header>
+<main>
+<article><a href="index.html#projects">← Todos os projetos</a>
+<small>Arthur Berquó / FastAPI · BM25 · RRF</small>
+
+<h1>RAG com citações verificadas</h1><p class="question">O leitor consegue conferir a fonte de cada resposta?</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/grounded-docs-rag">Ver código ↗</a></div>
+<div class="detail"><div>
+<h2>Decisão de engenharia</h2><p>Combinei buscas por palavras e vetores e conferi cada citação no texto original. Uma citação exata ainda exige interpretação.</p><div class="path">BM25 + vetores → RRF → FastAPI</div>
+
+<h2>Resultados e limites</h2><p>O reordenamento elevou o acerto de paráfrases de 50% para 61%, sem alterar o recall médio. O teste usou 52 perguntas escritas a partir da documentação.</p></div><div>
+<div class="demo">
+<h2>Busca · recall@5 e latência mediana</h2><div class="options">
+<button type="button" data-value="79% · 1 ms" aria-pressed="true">Palavras</button>
+<button type="button" data-value="69% · 3 ms" aria-pressed="false">Vetores</button>
+<button type="button" data-value="83% · 5 ms" aria-pressed="false">Híbrida</button>
+<button type="button" data-value="83% · 247 ms" aria-pressed="false">Reordenada</button></div>
+<output aria-live="polite">79% · 1 ms</output></div>
+<div class="demo">
+<h2>Verificação de citações · exemplos de respostas sobre colunas de clustering no Delta Lake</h2><div class="options">
+<button type="button" data-value="Trecho verificado · “You can specify up to 4 clustering columns.”" aria-pressed="true">Até quatro</button>
+<button type="button" data-value="Nenhuma citação correspondente. Afirmação removida." aria-pressed="false">Sem limite</button></div>
+<output aria-live="polite">Trecho verificado · “You can specify up to 4 clustering columns.”</output></div></div></div>
+<a href="incident-agent.html">Próximo projeto · Recuperação de um agente de IA →</a></article></main>
+
+<footer id="contact"><div><small>Contato</small>
+<h2>Vamos conversar sobre seu projeto?</h2>
+<a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a></div></footer>
+</div></body></html>
