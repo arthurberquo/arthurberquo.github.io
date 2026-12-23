@@ -10,84 +10,103 @@
 <meta property="og:description" content="Projects with a measured result, its limits and the code.">
 <meta property="og:url" content="https://arthurberquo.github.io/">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://arthurberquo.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc933">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4fd8'/%3E%3Cpath d='M8 22h4V12H8zm6 0h4V7h-4zm6 0h4v-7h-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 4' shape-rendering='crispEdges'%3E%3Cpath fill='%230b1b3f' d='M0 0h4v4H0z'/%3E%3Cpath fill='%233f78b5' d='M1 0h2v4H1zM0 1h4v2H0z'/%3E%3Cpath fill='%23ffc933' d='M1 1h2v2H1z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/funnel-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script src="figures.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#ai">Skip to projects</a>
 
-<header>
+<header class="intro">
   <h1>Arthur Berquó</h1>
-  <p class="lead">I am a data engineer building AI systems. Every finished project here has a number I measured, what that number does not prove, and the code to check it.</p>
-  <p class="links"><a href="https://github.com/arthurberquo">GitHub profile</a> <a href="https://github.com/auledata-ai">Project repositories</a></p>
+  <div class="intro-text">
+    <p class="lead">I am a data engineer building AI systems. Every finished project here has a number I measured, what it does not prove, and the code to check it.</p>
+    <p class="links"><a href="https://github.com/arthurberquo">GitHub profile</a> <a href="https://github.com/auledata-ai">Project code</a></p>
+  </div>
 </header>
+
+<figure class="year">
+  <div class="field">
+    <canvas id="hours" width="366" height="24" role="img" aria-label="Every hour of 2024 on a power grid, colored by carbon intensity. In California, the hours around noon are the cleanest all year."></canvas>
+    <ol class="clock" aria-hidden="true"><li>midnight</li><li>6 am</li><li>noon</li><li>6 pm</li></ol>
+    <p id="hour" class="hour" hidden></p>
+  </div>
+  <ol class="months" aria-hidden="true"><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Oct</li><li>Nov</li><li>Dec</li></ol>
+  <figcaption>
+    <p id="year-caption">Every hour of 2024 on the power grid of California, from my study of the <a href="#clean-hour">cleanest hour to use electricity</a>. The bright band is the sun.</p>
+    <div class="controls">
+      <div class="regions" role="group" aria-label="Power grid" id="regions"></div>
+      <p class="scale"><span>480 g of CO₂ per kWh</span><i></i><span>0</span></p>
+    </div>
+  </figcaption>
+</figure>
 
 <main>
   <section id="ai" aria-labelledby="ai-title">
     <h2 id="ai-title">AI engineering</h2>
+    <div class="pair">
 
-    <article>
-      <p class="result pending">In progress</p>
-      <div class="body">
-        <h3>Search that shows its sources</h3>
-        <p>Question answering over the Delta Lake docs. It combines keyword and vector search, and drops any claim whose quote is not in the source it cites.</p>
-        <p class="limit">Results will appear here once the 60-question evaluation is final.</p>
-      </div>
-    </article>
+      <article class="poster sky">
+        <h3>The cheapest Claude model beat every local one</h3>
+        <div class="figure" id="bench" role="img" aria-label="Eleven tasks per model. Claude Haiku 4.5 and Claude Sonnet 5 passed 11, Claude Opus 5 and Qwen3 8B with thinking passed 10, Qwen3 8B and Llama 3.1 8B passed 9."></div>
+        <p>Six setups solved 11 SQL, pandas and data quality tasks, graded by running the code. A cross is a failed task. Haiku passed them all for less than one cent.</p>
+        <p class="limit"><b>What it does not prove:</b> with 11 tasks and one run each, small gaps may be noise.</p>
+        <p class="more"><a href="https://github.com/auledata-ai/ai-engineer-journey/tree/main/de_bench">See the benchmark</a></p>
+      </article>
 
-    <article>
-      <p class="result">100%<span>vs 82% to 91% for local 8B models</span></p>
-      <div class="body">
-        <h3><a href="https://github.com/auledata-ai/ai-engineer-journey/tree/main/de_bench">Which model writes correct data code?</a></h3>
-        <p>Six model setups solved 11 SQL, pandas and data quality tasks, graded by running the code. Claude Haiku 4.5 passed all of them, for less than one cent in total and with the lowest latency.</p>
-        <p class="limit"><b>Limit:</b> 11 tasks and one run per model, so small gaps may be noise.</p>
-      </div>
-    </article>
+      <article class="poster night">
+        <h3>A second model made the code worse, all four times</h3>
+        <div class="figure" id="review" role="img" aria-label="Tasks passed before and after review. Qwen reviewed by Llama went from 9 to 5, Qwen reviewed by Sonnet from 9 to 8, Haiku reviewed by Llama from 11 to 9, Haiku reviewed by Sonnet from 11 to 10."></div>
+        <p>One model wrote code and another corrected it. Every pair ended with fewer working solutions than it started with.</p>
+        <p class="limit"><b>What it does not prove:</b> the reviewers could not run the code. With that tool, the result could change.</p>
+        <p class="more"><a href="https://github.com/auledata-ai/ai-engineer-journey/tree/main/gen_review">See the experiment</a></p>
+      </article>
+    </div>
 
-    <article>
-      <p class="result">0 of 4<span>reviewer pairs improved the code</span></p>
-      <div class="body">
-        <h3><a href="https://github.com/auledata-ai/ai-engineer-journey/tree/main/gen_review">Does a second model make a good reviewer?</a></h3>
-        <p>One model wrote code and another corrected it. Accuracy fell in all four pairs. The weakest reviewer took a score of 9 out of 11 down to 5.</p>
-        <p class="limit"><b>Limit:</b> the reviewers could not run the code. With that tool, the result could change.</p>
-      </div>
+    <article class="next">
+      <h3>In progress: search that shows its sources</h3>
+      <p>Question answering over the Delta Lake docs. It combines keyword and vector search, and drops any claim whose quote is not in the source it cites.</p>
     </article>
   </section>
 
   <section aria-labelledby="data-title">
     <h2 id="data-title">Data engineering</h2>
-    <p class="note">Studies on public data, with write-ups in Portuguese.</p>
 
-    <article>
-      <p class="result">12×<span>gap in carbon intensity between regions</span></p>
-      <div class="body">
-        <h3><a href="https://github.com/auledata-ai/hora-limpa">The cleanest hour to use electricity</a></h3>
-        <p>Hourly carbon intensity for 12 regions in Brazil and the United States, from 2023 to 2025. A Databricks pipeline processes 19 million rows.</p>
-        <p class="limit"><b>Limit:</b> it uses global median emission factors, not measurements from each plant.</p>
+    <article class="poster sun wide" id="clean-hour">
+      <div class="words">
+        <h3>In the US Midwest, the cleanest hour moved from 3 am to 2 pm</h3>
+        <p>Solar power now carves out the middle of the day, while the nights got dirtier. A Databricks pipeline tracks 12 power grids in Brazil and the United States, hour by hour, over three years and 19 million rows.</p>
+        <p class="limit"><b>What it does not prove:</b> it uses global median emission factors, not measurements from each plant.</p>
+        <p class="more"><a href="https://github.com/auledata-ai/hora-limpa">See the study</a> (in Portuguese)</p>
       </div>
+      <div class="figure" id="midwest" role="img" aria-label="Average carbon intensity by hour of the day in the US Midwest. In 2023 the lowest point was 398 grams at 3 am. In 2025 it was 395 grams at 2 pm."></div>
     </article>
 
-    <article>
-      <p class="result">70.8%<span>of extreme prices list a quantity of 1</span></p>
-      <div class="body">
-        <h3><a href="https://auledata-ai.github.io/precos-medicamentos-brasil/">What the government pays for the same medicine</a></h3>
-        <p>572,000 public purchases, processed with Airflow, Postgres and dbt. Prices above 1,000 times the median look like data entry errors: in the full data, only 0.5% list a quantity of 1.</p>
-        <p class="limit"><b>Limit:</b> paying above the median can be legitimate. The study does not point to wrongdoing.</p>
-      </div>
-    </article>
+    <div class="pair">
+      <article class="poster night">
+        <h3>The most absurd medicine prices look like typing errors</h3>
+        <div class="figure" id="prices" role="img" aria-label="288 purchases priced above 1,000 times the median. 204 of them list a quantity of 1."></div>
+        <p>These are the 288 public purchases priced above 1,000 times the median. The yellow ones list a quantity of 1, as if the whole order were a single unit. In all 572,000 purchases, only 0.5% do.</p>
+        <p class="limit"><b>What it does not prove:</b> paying above the median can be legitimate. The study does not point to wrongdoing.</p>
+        <p class="more"><a href="https://auledata-ai.github.io/precos-medicamentos-brasil/">Open the dashboard</a> (in Portuguese)</p>
+      </article>
 
-    <article>
-      <p class="result">7.3×<span>gap in hospital admission rates</span></p>
-      <div class="body">
-        <h3><a href="https://auledata-ai.github.io/saneamento-saude-brasil/">Sewage coverage and hospital admissions</a></h3>
-        <p>Admissions for sanitation-related diseases in 5,545 Brazilian municipalities. The quarter with the least coverage has 315 per 100,000 people, and the quarter with the most has 43.</p>
-        <p class="limit"><b>Limit:</b> the correlation across municipalities is only −0.14, and it does not show cause.</p>
-      </div>
-    </article>
+      <article class="poster sky">
+        <h3>Towns with less sewage coverage have more hospital stays</h3>
+        <div class="figure" id="towns" role="img" aria-label="5,545 Brazilian towns by sewage coverage and hospital admissions. The average falls from about 308 per 100,000 people in the least covered tenth to 34 in the most covered, with wide variation between towns."></div>
+        <p>Each dot is one of 5,545 Brazilian towns in 2024. The line is the rate for each tenth of them, for diseases linked to poor sanitation.</p>
+        <p class="limit"><b>What it does not prove:</b> cause. The dots are spread out, and the correlation is only −0.14.</p>
+        <p class="more"><a href="https://auledata-ai.github.io/saneamento-saude-brasil/">Open the study</a> (in Portuguese)</p>
+      </article>
+    </div>
   </section>
 </main>
 
-<footer><p><a href="https://github.com/arthurberquo/arthurberquo.github.io">Source of this page</a></p></footer>
+<footer><p>Every figure on this page is drawn from the data of its project. <a href="https://github.com/arthurberquo/arthurberquo.github.io">See how</a></p></footer>
 </body>
 </html>
