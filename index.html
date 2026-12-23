@@ -3,119 +3,132 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Arthur Berquó, AI engineer</title>
-  <meta name="description" content="Six AI engineering projects by Arthur Berquó: search, agents, guardrails, caching, evaluation and fine-tuning. Each one is measured.">
+  <title>Arthur Berquó, AI and data engineer</title>
+  <meta name="description" content="Six AI systems built and measured by Arthur Berquó: RAG, agents, text-to-SQL guardrails, semantic cache, evals and fine-tuning.">
   <link rel="canonical" href="https://arthurberquo.github.io/">
-  <meta property="og:title" content="Arthur Berquó, AI engineer">
-  <meta property="og:description" content="Six AI engineering projects, each with a measured result and its code.">
+  <meta property="og:title" content="Arthur Berquó, AI and data engineer">
+  <meta property="og:description" content="Six AI systems, each built, measured and open to check.">
   <meta property="og:url" content="https://arthurberquo.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://arthurberquo.github.io/og.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a5bd7'/%3E%3Cpath d='M9 23 16 9l7 14M12 18h8' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0a0b0f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ffb27a'/%3E%3Cpath d='M9 23 16 9l7 14M12 18h8' fill='none' stroke='%2323130a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preload" href="fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page">
-    <header class="intro">
-      <h1>Arthur Berquó</h1>
-      <p class="role">AI and data engineer</p>
-      <p class="about">I build AI systems and measure whether they work. Here are six of them, each tested against a simpler option.</p>
-      <nav class="index" aria-label="Projects">
-        <ul>
-          <li><a href="#grounded-docs-rag">RAG with verified citations</a></li>
-          <li><a href="#incident-agent">Crash-safe AI agent</a></li>
-          <li><a href="#guarded-sql">Text-to-SQL with guardrails</a></li>
-          <li><a href="#semantic-cache">Semantic cache with an error limit</a></li>
-          <li><a href="#evals-from-logs">Evals built from logs</a></li>
-          <li><a href="#small-model-intents">LoRA fine-tuning on a laptop</a></li>
-        </ul>
-      </nav>
-      <ul class="links">
-        <li><a href="https://github.com/arthurberquo">GitHub</a></li>
-      </ul>
+  <div class="wrap">
+    <header class="top">
+      <a href="./">Arthur Berquó</a>
+      <nav aria-label="Main"><a href="#projects">Projects</a><a href="https://github.com/arthurberquo">GitHub</a></nav>
     </header>
     <main>
-      <article id="grounded-docs-rag">
-        <h2>RAG with verified citations</h2>
-        <p>Answers questions about the Delta Lake docs. Every claim carries a quote, and code drops the claim if the quote is not in the source.</p>
-        <table>
-          <caption>Questions with the right passage in the top 5</caption>
-          <tr><th scope="row">Vector search</th><td><span class="bar" style="--v:69.0"></span></td><td>69%</td></tr>
-          <tr><th scope="row">Keyword search</th><td><span class="bar" style="--v:79.0"></span></td><td>79%</td></tr>
-          <tr class="mine"><th scope="row">Keywords + vectors + reranker</th><td><span class="bar" style="--v:83.0"></span></td><td>83%</td></tr>
-        </table>
-        <div class="meta"><span>Python, BM25, embeddings, FastAPI, Claude</span><a href="https://github.com/arthurberquo/grounded-docs-rag" aria-label="Code of RAG with verified citations">View code</a></div>
-      </article>
-
-      <article id="incident-agent">
-        <h2>Crash-safe AI agent</h2>
-        <p>Investigates a broken data load, asks a person before any risky action, and continues after a crash without doing anything twice.</p>
-        <table>
-          <caption>Runs that end correctly after being killed</caption>
-          <tr><th scope="row">Saved state only</th><td><span class="bar" style="--v:86.2"></span></td><td>25 of 29</td></tr>
-          <tr class="mine"><th scope="row">Saved state + action ledger</th><td><span class="bar" style="--v:100.0"></span></td><td>29 of 29</td></tr>
-        </table>
-        <div class="meta"><span>LangGraph, DuckDB, SQLite, Claude</span><a href="https://github.com/arthurberquo/incident-agent" aria-label="Code of Crash-safe AI agent">View code</a></div>
-      </article>
-
-      <article id="guarded-sql">
-        <h2>Text-to-SQL with guardrails</h2>
-        <p>Turns a question about Brazilian flights into SQL. The query is parsed and checked before it reaches the database.</p>
-        <table>
-          <caption>Attacks stopped</caption>
-          <tr><th scope="row">Forbidden word filter</th><td><span class="bar" style="--v:58.1"></span></td><td>25 of 43</td></tr>
-          <tr class="mine"><th scope="row">Parsed query guard</th><td><span class="bar" style="--v:100.0"></span></td><td>43 of 43</td></tr>
-        </table>
-        <div class="meta"><span>sqlglot, DuckDB, FastAPI, Claude</span><a href="https://github.com/arthurberquo/guarded-sql" aria-label="Code of Text-to-SQL with guardrails">View code</a></div>
-      </article>
-
-      <article id="semantic-cache">
-        <h2>Semantic cache with an error limit</h2>
-        <p>Reuses an answer when a new question means the same. Its threshold comes from a limit on wrong answers, and it still avoids 33% of model calls.</p>
-        <table>
-          <caption>Requests answered wrong (lower is better)</caption>
-          <tr><th scope="row">Common threshold, 0.90</th><td><span class="bar" style="--v:82.0"></span></td><td>4.1%</td></tr>
-          <tr class="mine"><th scope="row">Measured threshold, 0.94</th><td><span class="bar" style="--v:20.0"></span></td><td>1.0%</td></tr>
-        </table>
-        <div class="meta"><span>Embeddings, NumPy, SQLite, FastAPI</span><a href="https://github.com/arthurberquo/semantic-cache" aria-label="Code of Semantic cache with an error limit">View code</a></div>
-      </article>
-
-      <article id="evals-from-logs">
-        <h2>Evals built from logs</h2>
-        <p>Groups logged questions so that rare topics get tested too, then blocks a release when it breaks more than luck would explain.</p>
-        <table>
-          <caption>Broken releases blocked, with 100 test cases</caption>
-          <tr><th scope="row">Random sample</th><td><span class="bar" style="--v:60.0"></span></td><td>24 of 40</td></tr>
-          <tr class="mine"><th scope="row">Clustered selection</th><td><span class="bar" style="--v:67.5"></span></td><td>27 of 40</td></tr>
-        </table>
-        <div class="meta"><span>scikit-learn, embeddings, Claude</span><a href="https://github.com/arthurberquo/evals-from-logs" aria-label="Code of Evals built from logs">View code</a></div>
-      </article>
-
-      <article id="small-model-intents">
-        <h2>LoRA fine-tuning on a laptop</h2>
-        <p>Trains a 135M parameter model with LoRA to recognize 77 kinds of bank question, then compares it with a much simpler method. The simple one won, and answers about 20 times faster.</p>
-        <table>
-          <caption>Questions classified correctly</caption>
-          <tr><th scope="row">Before training</th><td><span class="bar" style="--v:19.0"></span></td><td>19%</td></tr>
-          <tr><th scope="row">Embeddings + logistic regression</th><td><span class="bar" style="--v:90.0"></span></td><td>90%</td></tr>
-          <tr class="mine"><th scope="row">After LoRA</th><td><span class="bar" style="--v:85.0"></span></td><td>85%</td></tr>
-        </table>
-        <div class="meta"><span>PyTorch, Transformers, PEFT</span><a href="https://github.com/arthurberquo/small-model-intents" aria-label="Code of LoRA fine-tuning on a laptop">View code</a></div>
-      </article>
+      <section class="hero">
+        <div>
+          <h1>AI systems, tested before they are trusted</h1>
+          <p class="lead">I am Arthur, an AI and data engineer. These are six systems I built, each measured against a simpler option.</p>
+          <div class="actions"><a class="button" href="#projects">See the projects</a><a class="button plain" href="https://github.com/arthurberquo">GitHub</a></div>
+        </div>
+        <article class="card">
+          <div class="scene">
+            <div class="box ask">How many clustering columns can a table have?</div>
+            <div class="box">Up to 4.</div>
+            <div class="box row"><div>“You can specify up to 4 clustering columns.”<small>Delta Lake docs</small></div><span class="tag">Quote found</span></div>
+            <div class="box row"><div>“There is no limit on columns.”<small>Claim removed from the answer</small></div><span class="tag no">Not in source</span></div>
+          </div>
+          <div class="info">
+            <h2>RAG with verified citations</h2>
+            <p>Answers from technical docs, and drops any claim whose quote is not in the source.</p>
+            <p class="result"><b>83%</b> of questions find the right passage in the top 5, against 79% with keywords and 69% with vectors alone.</p>
+            <div class="stack"><span>Hybrid search, reranker, FastAPI, Claude</span><a href="https://github.com/arthurberquo/grounded-docs-rag" aria-label="Code of RAG with verified citations">View code</a></div>
+          </div>
+        </article>
+      </section>
+      <section class="grid" id="projects" aria-label="Projects">
+        <article class="card wide">
+          <div class="scene">
+            <ul class="box steps"><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#7fdca9"/><path d="m4.8 8.2 2.2 2.2 4.2-4.6" fill="none" stroke="#111319" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Compared the monthly loads</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#7fdca9"/><path d="m4.8 8.2 2.2 2.2 4.2-4.6" fill="none" stroke="#111319" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Found February 2020 with no timestamps</li><li><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#7fdca9"/><path d="m4.8 8.2 2.2 2.2 4.2-4.6" fill="none" stroke="#111319" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Opened a ticket</li></ul>
+            <div class="box" id="approval" aria-live="polite"><b>Move 4,000 flights to quarantine?</b><small>The agent waits here until a person answers. Try it.</small><div class="choices"><button type="button" data-answer="approve">Approve</button><button type="button" data-answer="reject">Reject</button></div></div>
+          </div>
+          <div class="info">
+            <h2>Crash-safe AI agent</h2>
+            <p>Investigates a broken data load and asks a person before any risky action. If the process dies, it continues without doing anything twice.</p>
+            <p class="result"><b>29 of 29</b> runs end correctly after being killed, against 25 with saved state only.</p>
+            <div class="stack"><span>LangGraph, DuckDB, SQLite, Claude</span><a href="https://github.com/arthurberquo/incident-agent" aria-label="Code of Crash-safe AI agent">View code</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="scene">
+            <div class="box row"><code>SELECT count(*) FROM flights</code><span class="tag">Runs</span></div>
+            <div class="box row"><code>SELECT * FROM read_csv('/etc/passwd')</code><span class="tag no">Blocked</span></div>
+            <div class="box row"><code>WITH x AS (DELETE FROM flights RETURNING *) SELECT * FROM x</code><span class="tag no">Blocked</span></div>
+          </div>
+          <div class="info">
+            <h2>Text-to-SQL with guardrails</h2>
+            <p>Every generated query is parsed and checked before it touches the database.</p>
+            <p class="result"><b>43 of 43</b> attacks stopped, against 25 with a filter of forbidden words.</p>
+            <div class="stack"><span>sqlglot, DuckDB, FastAPI, Claude</span><a href="https://github.com/arthurberquo/guarded-sql" aria-label="Code of Text-to-SQL with guardrails">View code</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="scene">
+            <div class="box"><small>Already answered</small>I lost my card</div>
+            <div class="box row"><div>I think I lost my card<small>Similarity 0.955</small></div><span class="tag">Reused</span></div>
+            <div class="box row"><div>My card was stolen<small>Similarity 0.913</small></div><span class="tag no">New answer</span></div>
+          </div>
+          <div class="info">
+            <h2>Semantic cache with an error limit</h2>
+            <p>Reuses an answer when a new question means the same, and knows when not to.</p>
+            <p class="result"><b>1.0%</b> of requests answered wrong, against 4.1% with a common setting. It still avoids 33% of model calls.</p>
+            <div class="stack"><span>Embeddings, NumPy, SQLite, FastAPI</span><a href="https://github.com/arthurberquo/semantic-cache" aria-label="Code of Semantic cache with an error limit">View code</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="scene">
+            <div class="topics" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i class="on"></i><i class="on"></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+            <small>Of 77 topics, 100 chosen cases reach 66% on average. A random sample reaches 54%.</small>
+          </div>
+          <div class="info">
+            <h2>Evals built from logs</h2>
+            <p>Picks test cases that reach rare topics, then blocks releases that break them.</p>
+            <p class="result"><b>27 of 40</b> broken releases blocked, against 24 with a random sample.</p>
+            <div class="stack"><span>scikit-learn, embeddings, Claude</span><a href="https://github.com/arthurberquo/evals-from-logs" aria-label="Code of Evals built from logs">View code</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <div class="scene">
+            <svg class="curve" viewBox="0 0 400 178" role="img" aria-label="The training error falls from 5.5 to 0.02 in about 90 seconds"><path d="M0 150h400" stroke="#ffffff24"/><polyline points="0,12.1 14,67.0 28,89.1 43,92.3 57,107.9 71,123.4 85,126.0 99,131.6 113,131.4 128,135.3 142,137.5 156,144.7 170,145.2 184,144.7 199,146.3 213,145.7 227,146.2 241,147.9 255,147.0 270,148.1 284,145.3 298,148.7 312,149.1 326,149.1 340,149.5 355,148.5 369,149.7 383,149.3 397,149.4 400,149.5" fill="none" stroke="#ffb27a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><text x="14" y="14">Training error</text><text x="0" y="172">Start</text><text x="400" y="172" text-anchor="end">90 seconds later</text></svg>
+          </div>
+          <div class="info">
+            <h2>LoRA fine-tuning on a laptop</h2>
+            <p>Teaches a 135M parameter model to recognize 77 kinds of bank question.</p>
+            <p class="result"><b>85%</b> correct, up from 19%. A much simpler method reached 90%, so here fine-tuning was not worth it.</p>
+            <div class="stack"><span>PyTorch, Transformers, PEFT</span><a href="https://github.com/arthurberquo/small-model-intents" aria-label="Code of LoRA fine-tuning on a laptop">View code</a></div>
+          </div>
+        </article>
+      </section>
     </main>
+    <footer><span>Arthur Berquó</span><a href="https://github.com/arthurberquo">GitHub</a></footer>
   </div>
   <script>
-    const links = new Map([...document.querySelectorAll(".index a")].map((a) => [a.hash.slice(1), a]));
-    const articles = [...document.querySelectorAll("article")];
-    const mark = () => {
-      const atEnd = innerHeight + scrollY >= document.body.scrollHeight - 4;
-      const current = atEnd ? articles.at(-1) : articles.findLast((a) => a.getBoundingClientRect().top < innerHeight / 3) ?? articles[0];
-      links.forEach((link, id) => id === current.id ? link.setAttribute("aria-current", "true") : link.removeAttribute("aria-current"));
+    const approval = document.getElementById("approval");
+    const question = approval.innerHTML;
+    const replies = {
+      approve: ["4,000 flights moved", "The move is in the ledger, so a restart cannot repeat it."],
+      reject: ["Nothing was moved", "The agent reads the answer and plans its next step."],
     };
-    addEventListener("scroll", mark, { passive: true });
-    mark();
+    approval.addEventListener("click", ({ target }) => {
+      const answer = target.dataset.answer;
+      if (!answer) return;
+      if (answer === "again") {
+        approval.innerHTML = question;
+      } else {
+        const [title, text] = replies[answer];
+        approval.innerHTML = `<b>${title}</b><small>${text}</small><div class="choices"><button type="button" data-answer="again">Ask again</button></div>`;
+      }
+      approval.querySelector("button").focus({ preventScroll: true });
+    });
   </script>
 </body>
 </html>
