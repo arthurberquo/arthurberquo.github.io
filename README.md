@@ -1,9 +1,9 @@
-# arthurberquo.github.io
+# Arthur Berquó | Data and AI engineering
 
-Portfolio page: six AI engineering projects, each compared with a simpler option. The numbers
-come from the evaluation in each project's repository.
+Personal portfolio featuring open data research at Aule Data and six AI
+engineering projects. Research links point to the source repositories.
+AI comparisons include their evaluation limits and links to the code.
 
-It is one HTML file and one stylesheet, with no build step. Open `index.html` to preview it.
-Merging to `main` publishes the page.
-
-The font is Geist, under the SIL Open Font License ([fonts/OFL.txt](fonts/OFL.txt)).
+Open `index.html` locally. The page uses plain HTML, CSS, a small interactive
+example and a local Geist font under the SIL Open Font License (fonts/OFL.txt).
+Merging to main publishes the site on GitHub Pages.
