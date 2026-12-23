@@ -152,3 +152,9 @@ footer h2{font-size:1.7rem;margin-bottom:.5rem}
 
 /* Card labels carry a full finding and can wrap. */
 .number span{line-height:1.35}
+
+/* Keyboard users can skip the header; the hero link gets a taller tap area. */
+.skip{position:absolute;left:1rem;top:-5rem;z-index:1;padding:.7rem 1rem;border-radius:9px;background:var(--text);color:var(--bg)}
+.skip:focus{top:1rem}
+.hero p a{position:relative}
+.hero p a::after{content:"";position:absolute;inset:-.75rem 0}
