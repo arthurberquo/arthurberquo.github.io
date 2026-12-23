@@ -11,7 +11,7 @@ header,footer{justify-content:space-between}
 header{padding:1.2rem 0;border-bottom:1px solid var(--line)}
 nav, .links{font-size:.94rem}
 header a,.links a,footer a,article>a,.demo>a,.detail a{display:inline-flex;align-items:center;min-height:44px;gap:.65rem}
-.brand b{background:var(--accent);color:var(--bg);padding:.55rem;border-radius:50%;letter-spacing:-.07em}
+.brand img{display:block;height:40px;width:auto}
 .language{border-left:1px solid var(--line);padding-left:1.4rem;color:var(--accent)}
 section,footer{padding:clamp(3rem,6vw,6rem) 0;border-bottom:1px solid var(--line)}
 .hero,.detail{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
