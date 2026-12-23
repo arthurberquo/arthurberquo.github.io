@@ -149,3 +149,6 @@ footer h2{font-size:1.7rem;margin-bottom:.5rem}
 .arch li span{display:block;font-weight:400;font-size:.92rem;color:var(--soft)}
 .arch li+li::before{content:"↓";position:absolute;top:-1.7rem;left:50%;transform:translateX(-50%);line-height:1.7rem;color:var(--accent)}
 .arch p{font-size:.92rem;margin:1.2rem 0 0}
+
+/* Card labels carry a full finding and can wrap. */
+.number span{line-height:1.35}
