@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Text-to-SQL guardrails | Arthur Berquó</title>
-<meta name="description" content="How can a data assistant restrict the queries it runs?">
+<title>Validating AI-generated SQL | Arthur Berquó</title>
+<meta name="description" content="I compared a keyword filter with a check that inspects the structure of each query before it runs.">
 <link rel="canonical" href="https://arthurberquo.github.io/guarded-sql.html">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/guarded-sql.html">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/guarded-sql.html">
-<meta property="og:title" content="Text-to-SQL guardrails | Arthur Berquó">
-<meta property="og:description" content="How can a data assistant restrict the queries it runs?">
+<meta property="og:title" content="Validating AI-generated SQL | Arthur Berquó">
+<meta property="og:description" content="I compared a keyword filter with a check that inspects the structure of each query before it runs.">
 <meta property="og:url" content="https://arthurberquo.github.io/guarded-sql.html">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,24 +23,24 @@
 <nav><a href="index.html#data">Data</a><a href="index.html#projects">AI</a><a href="index.html#contact">Contact</a>
 <a class="language" href="pt/guarded-sql.html" hreflang="pt-BR">PT</a></nav></header>
 <main>
-<article><a href="index.html#projects">← All projects</a>
+<article><a href="index.html#projects">← Back to projects</a>
 <small>Arthur Berquó / sqlglot · DuckDB · FastAPI</small>
 
-<h1>Text-to-SQL guardrails</h1><p class="question">How can a data assistant restrict the queries it runs?</p>
-<div class="links"><a class="primary" href="https://github.com/arthurberquo/guarded-sql">View code ↗</a></div>
+<h1>Validating AI-generated SQL</h1><p class="question">A data assistant needs to answer questions without changing the database. Which checks block unsafe operations while letting valid queries through?</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/guarded-sql">Code on GitHub ↗</a></div>
 <div class="detail"><div>
-<h2>Engineering decision</h2><p>I parse the generated query and check its structure before executing it. The approved query is rebuilt with a row limit.</p><div class="path">FastAPI → sqlglot → DuckDB</div>
+<h2>How query validation works</h2><p>I used sqlglot to identify the operations in each query. The system checks them against the allowed operations, caps the row count and runs approved queries in read-only DuckDB.</p><div class="path">FastAPI → sqlglot → DuckDB</div>
 
-<h2>Results and limits</h2><p>A word filter blocked 25 of 43 test cases. Structural checks blocked all 43 in this suite. Other cases may still expose gaps.</p></div><div>
+<h2>What the test showed</h2><p>The keyword filter blocked 25 of 43 unsafe queries and rejected three of 28 valid ones. Structural checks blocked all 43 unsafe queries and accepted all 28 valid ones. These results apply to this test suite.</p></div><div>
 <div class="demo">
-<h2>Illustrative policy decisions · no queries run here</h2><div class="options">
+<h2>Simulation · Which operations can the assistant run?</h2><div class="options">
 <button type="button" data-value="Allowed · SELECT count(*) FROM flights" aria-pressed="true">Count flights</button>
 <button type="button" data-value="Blocked · the tool only accepts reads." aria-pressed="false">Change records</button></div>
 <output aria-live="polite">Allowed · SELECT count(*) FROM flights</output></div></div></div>
-<a href="semantic-cache.html">Next project · Semantic cache →</a></article></main>
+<a href="semantic-cache.html">Next project · Semantic caching →</a></article></main>
 
 <footer id="contact"><div><small>Contact</small>
-<h2>Let’s talk about your project.</h2>
+<h2>Have a data or AI project in mind?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Profile PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Download profile ↓</a></div></footer>
 </div></body></html>

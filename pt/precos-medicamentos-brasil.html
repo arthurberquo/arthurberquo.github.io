@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Medicamentos em compras públicas | Arthur Berquó</title>
-<meta name="description" content="Quanto órgãos públicos pagam pelo mesmo medicamento?">
+<title>Preços de medicamentos | Arthur Berquó</title>
+<meta name="description" content="Investigamos quanto os preços extremos influenciam a comparação entre compras públicas.">
 <link rel="canonical" href="https://arthurberquo.github.io/pt/precos-medicamentos-brasil.html">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/precos-medicamentos-brasil.html">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/precos-medicamentos-brasil.html">
-<meta property="og:title" content="Medicamentos em compras públicas | Arthur Berquó">
-<meta property="og:description" content="Quanto órgãos públicos pagam pelo mesmo medicamento?">
+<meta property="og:title" content="Preços de medicamentos | Arthur Berquó">
+<meta property="og:description" content="Investigamos quanto os preços extremos influenciam a comparação entre compras públicas.">
 <meta property="og:url" content="https://arthurberquo.github.io/pt/precos-medicamentos-brasil.html">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,24 +23,24 @@
 <nav><a href="index.html#data">Dados</a><a href="index.html#projects">IA</a><a href="index.html#contact">Contato</a>
 <a class="language" href="../precos-medicamentos-brasil.html" hreflang="en">EN</a></nav></header>
 <main>
-<article><a href="index.html#data">← Todos os projetos</a>
+<article><a href="index.html#data">← Voltar aos projetos</a>
 <small>Aule Data / Airflow · PostgreSQL · dbt · Docker</small>
 
-<h1>Medicamentos em compras públicas</h1><p class="question">Quanto órgãos públicos pagam pelo mesmo medicamento?</p>
-<div class="links"><a class="primary" href="https://github.com/auledata-ai/precos-medicamentos-brasil">Ver código ↗</a><a href="https://auledata-ai.github.io/precos-medicamentos-brasil/">Abrir painel ↗</a></div>
+<h1>Preços de medicamentos</h1><p class="question">Quando dois órgãos públicos compram o mesmo medicamento, quanto da diferença de preço se explica por valores extremos?</p>
+<div class="links"><a class="primary" href="https://github.com/auledata-ai/precos-medicamentos-brasil">Código no GitHub ↗</a><a href="https://auledata-ai.github.io/precos-medicamentos-brasil/">Abrir painel ↗</a></div>
 <div class="detail"><div>
-<h2>Decisão de engenharia</h2><p>A comparação agrupa produto, tamanho da embalagem e ano. Os filtros excluíram 8.671 registros e deixaram 563.881 compras para análise.</p><div class="path">Compras.gov.br → Airflow → PostgreSQL → dbt</div>
+<h2>O que torna duas compras comparáveis</h2><p>Usamos o Airflow para coletar registros do Compras.gov.br. Os testes de qualidade descartaram 8.671 registros com dados ausentes ou inválidos. Agrupamos os 563.881 restantes por produto, tamanho da embalagem e ano.</p><div class="path">Compras.gov.br → Airflow → PostgreSQL → dbt</div>
 
-<h2>Resultados e limites</h2><p>Excluir preços acima de 100 vezes a mediana alterou o agregado em apenas 0,16 ponto percentual. Um preço alto por si só não comprova superfaturamento.</p></div><div>
+<h2>O que encontramos</h2><p>Retirar preços acima de 100 vezes a mediana alterou a medida geral de dispersão em apenas 0,16 ponto percentual. Entre os preços acima de 1.000 vezes a mediana, 70,8% dos registros indicavam uma única unidade. Isso sugere possíveis erros de preenchimento e exige conferir a compra original.</p></div><div>
 <div class="demo">
-<h2>Registros com quantidade igual a um</h2><div class="options">
-<button type="button" data-value="0.50%" aria-pressed="true">Base inteira</button>
-<button type="button" data-value="70.8%" aria-pressed="false">Acima de 1.000× a mediana</button></div>
-<output aria-live="polite">0.50%</output></div></div></div>
-<a href="saneamento-saude-brasil.html">Próximo projeto · Saneamento e saúde →</a></article></main>
+<h2>Qual parcela dos registros indica uma única unidade?</h2><div class="options">
+<button type="button" data-value="0,50%" aria-pressed="true">Base inteira</button>
+<button type="button" data-value="70,8%" aria-pressed="false">Acima de 1.000× a mediana</button></div>
+<output aria-live="polite">0,50%</output></div></div></div>
+<a href="saneamento-saude-brasil.html">Próximo projeto · Esgoto e internações no SUS →</a></article></main>
 
 <footer id="contact"><div><small>Contato</small>
-<h2>Vamos conversar sobre seu projeto?</h2>
+<h2>Quer conversar sobre dados ou IA?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a></div></footer>
 </div></body></html>

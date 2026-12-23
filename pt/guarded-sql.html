@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Controles para texto em SQL | Arthur Berquó</title>
-<meta name="description" content="Como limitar as consultas de um assistente de dados?">
+<title>Validação de SQL gerado por IA | Arthur Berquó</title>
+<meta name="description" content="Comparei um filtro de palavras com a análise da estrutura de cada consulta antes da execução.">
 <link rel="canonical" href="https://arthurberquo.github.io/pt/guarded-sql.html">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/guarded-sql.html">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/guarded-sql.html">
-<meta property="og:title" content="Controles para texto em SQL | Arthur Berquó">
-<meta property="og:description" content="Como limitar as consultas de um assistente de dados?">
+<meta property="og:title" content="Validação de SQL gerado por IA | Arthur Berquó">
+<meta property="og:description" content="Comparei um filtro de palavras com a análise da estrutura de cada consulta antes da execução.">
 <meta property="og:url" content="https://arthurberquo.github.io/pt/guarded-sql.html">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,24 +23,24 @@
 <nav><a href="index.html#data">Dados</a><a href="index.html#projects">IA</a><a href="index.html#contact">Contato</a>
 <a class="language" href="../guarded-sql.html" hreflang="en">EN</a></nav></header>
 <main>
-<article><a href="index.html#projects">← Todos os projetos</a>
+<article><a href="index.html#projects">← Voltar aos projetos</a>
 <small>Arthur Berquó / sqlglot · DuckDB · FastAPI</small>
 
-<h1>Controles para texto em SQL</h1><p class="question">Como limitar as consultas de um assistente de dados?</p>
-<div class="links"><a class="primary" href="https://github.com/arthurberquo/guarded-sql">Ver código ↗</a></div>
+<h1>Validação de SQL gerado por IA</h1><p class="question">Um assistente de dados precisa responder a perguntas sem modificar o banco. Como bloquear operações indevidas e preservar consultas válidas?</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/guarded-sql">Código no GitHub ↗</a></div>
 <div class="detail"><div>
-<h2>Decisão de engenharia</h2><p>Analiso a estrutura da consulta antes de executar. O sistema reconstrói a consulta aprovada com limite de linhas.</p><div class="path">FastAPI → sqlglot → DuckDB</div>
+<h2>Como a consulta é validada</h2><p>Usei o sqlglot para identificar as operações que compõem cada consulta. O sistema verifica se elas são permitidas, limita o número de linhas e executa a consulta aprovada no DuckDB em modo de leitura.</p><div class="path">FastAPI → sqlglot → DuckDB</div>
 
-<h2>Resultados e limites</h2><p>Um filtro de palavras bloqueou 25 dos 43 casos. A análise estrutural bloqueou os 43 do conjunto. Outros casos podem revelar lacunas.</p></div><div>
+<h2>O que o teste mostrou</h2><p>O filtro de palavras bloqueou 25 das 43 consultas de risco e rejeitou três das 28 válidas. A análise estrutural bloqueou as 43 e aceitou as 28 válidas. A avaliação cobre os casos incluídos no teste.</p></div><div>
 <div class="demo">
-<h2>Decisões ilustrativas · nenhuma consulta é executada aqui</h2><div class="options">
+<h2>Simulação · Quais operações o assistente permite?</h2><div class="options">
 <button type="button" data-value="Permitido · SELECT count(*) FROM flights" aria-pressed="true">Contar voos</button>
 <button type="button" data-value="Bloqueado · a ferramenta só aceita leitura." aria-pressed="false">Alterar dados</button></div>
 <output aria-live="polite">Permitido · SELECT count(*) FROM flights</output></div></div></div>
 <a href="semantic-cache.html">Próximo projeto · Cache semântico →</a></article></main>
 
 <footer id="contact"><div><small>Contato</small>
-<h2>Vamos conversar sobre seu projeto?</h2>
+<h2>Quer conversar sobre dados ou IA?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a></div></footer>
 </div></body></html>
