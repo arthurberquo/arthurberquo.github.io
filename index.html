@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arthur Berquó, data and AI engineer</title>
+<meta name="description" content="Data and AI engineering projects by Arthur Berquó. Each one has a measured result, its limits and the code.">
+<link rel="canonical" href="https://arthurberquo.github.io/">
+<meta property="og:title" content="Arthur Berquó, data and AI engineer">
+<meta property="og:description" content="Projects with a measured result, its limits and the code.">
+<meta property="og:url" content="https://arthurberquo.github.io/">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4fd8'/%3E%3Cpath d='M8 22h4V12H8zm6 0h4V7h-4zm6 0h4v-7h-4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ai">Skip to projects</a>
+
+<header>
+  <h1>Arthur Berquó</h1>
+  <p class="lead">I am a data engineer building AI systems. Every finished project here has a number I measured, what that number does not prove, and the code to check it.</p>
+  <p class="links"><a href="https://github.com/arthurberquo">GitHub profile</a> <a href="https://github.com/auledata-ai">Project repositories</a></p>
+</header>
+
+<main>
+  <section id="ai" aria-labelledby="ai-title">
+    <h2 id="ai-title">AI engineering</h2>
+
+    <article>
+      <p class="result pending">In progress</p>
+      <div class="body">
+        <h3>Search that shows its sources</h3>
+        <p>Question answering over the Delta Lake docs. It combines keyword and vector search, and drops any claim whose quote is not in the source it cites.</p>
+        <p class="limit">Results will appear here once the 60-question evaluation is final.</p>
+      </div>
+    </article>
+
+    <article>
+      <p class="result">100%<span>vs 82% to 91% for local 8B models</span></p>
+      <div class="body">
+        <h3><a href="https://github.com/auledata-ai/ai-engineer-journey/tree/main/de_bench">Which model writes correct data code?</a></h3>
+        <p>Six model setups solved 11 SQL, pandas and data quality tasks, graded by running the code. Claude Haiku 4.5 passed all of them, for less than one cent in total and with the lowest latency.</p>
+        <p class="limit"><b>Limit:</b> 11 tasks and one run per model, so small gaps may be noise.</p>
+      </div>
+    </article>
+
+    <article>
+      <p class="result">0 of 4<span>reviewer pairs improved the code</span></p>
+      <div class="body">
+        <h3><a href="https://github.com/auledata-ai/ai-engineer-journey/tree/main/gen_review">Does a second model make a good reviewer?</a></h3>
+        <p>One model wrote code and another corrected it. Accuracy fell in all four pairs. The weakest reviewer took a score of 9 out of 11 down to 5.</p>
+        <p class="limit"><b>Limit:</b> the reviewers could not run the code. With that tool, the result could change.</p>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="data-title">
+    <h2 id="data-title">Data engineering</h2>
+    <p class="note">Studies on public data, with write-ups in Portuguese.</p>
+
+    <article>
+      <p class="result">12×<span>gap in carbon intensity between regions</span></p>
+      <div class="body">
+        <h3><a href="https://github.com/auledata-ai/hora-limpa">The cleanest hour to use electricity</a></h3>
+        <p>Hourly carbon intensity for 12 regions in Brazil and the United States, from 2023 to 2025. A Databricks pipeline processes 19 million rows.</p>
+        <p class="limit"><b>Limit:</b> it uses global median emission factors, not measurements from each plant.</p>
+      </div>
+    </article>
+
+    <article>
+      <p class="result">70.8%<span>of extreme prices list a quantity of 1</span></p>
+      <div class="body">
+        <h3><a href="https://auledata-ai.github.io/precos-medicamentos-brasil/">What the government pays for the same medicine</a></h3>
+        <p>572,000 public purchases, processed with Airflow, Postgres and dbt. Prices above 1,000 times the median look like data entry errors: in the full data, only 0.5% list a quantity of 1.</p>
+        <p class="limit"><b>Limit:</b> paying above the median can be legitimate. The study does not point to wrongdoing.</p>
+      </div>
+    </article>
+
+    <article>
+      <p class="result">7.3×<span>gap in hospital admission rates</span></p>
+      <div class="body">
+        <h3><a href="https://auledata-ai.github.io/saneamento-saude-brasil/">Sewage coverage and hospital admissions</a></h3>
+        <p>Admissions for sanitation-related diseases in 5,545 Brazilian municipalities. The quarter with the least coverage has 315 per 100,000 people, and the quarter with the most has 43.</p>
+        <p class="limit"><b>Limit:</b> the correlation across municipalities is only −0.14, and it does not show cause.</p>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer><p><a href="https://github.com/arthurberquo/arthurberquo.github.io">Source of this page</a></p></footer>
+</body>
+</html>
