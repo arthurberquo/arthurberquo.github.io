@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Avaliações a partir de logs | Arthur Berquó</title>
-<meta name="description" content="Quais 100 pedidos deveriam testar a próxima versão?">
+<title>Testes com perguntas reais | Arthur Berquó</title>
+<meta name="description" content="Comparei duas formas de escolher 100 perguntas para detectar falhas em temas pouco frequentes.">
 <link rel="canonical" href="https://arthurberquo.github.io/pt/evals-from-logs.html">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/evals-from-logs.html">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/evals-from-logs.html">
-<meta property="og:title" content="Avaliações a partir de logs | Arthur Berquó">
-<meta property="og:description" content="Quais 100 pedidos deveriam testar a próxima versão?">
+<meta property="og:title" content="Testes com perguntas reais | Arthur Berquó">
+<meta property="og:description" content="Comparei duas formas de escolher 100 perguntas para detectar falhas em temas pouco frequentes.">
 <meta property="og:url" content="https://arthurberquo.github.io/pt/evals-from-logs.html">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,24 +23,24 @@
 <nav><a href="index.html#data">Dados</a><a href="index.html#projects">IA</a><a href="index.html#contact">Contato</a>
 <a class="language" href="../evals-from-logs.html" hreflang="en">EN</a></nav></header>
 <main>
-<article><a href="index.html#projects">← Todos os projetos</a>
+<article><a href="index.html#projects">← Voltar aos projetos</a>
 <small>Arthur Berquó / scikit-learn · Embeddings</small>
 
-<h1>Avaliações a partir de logs</h1><p class="question">Quais 100 pedidos deveriam testar a próxima versão?</p>
-<div class="links"><a class="primary" href="https://github.com/arthurberquo/evals-from-logs">Ver código ↗</a></div>
+<h1>Testes com perguntas reais</h1><p class="question">Com espaço para apenas 100 testes, como descobrir se uma nova versão deixou de reconhecer algum dos 77 temas bancários?</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/evals-from-logs">Código no GitHub ↗</a></div>
 <div class="detail"><div>
-<h2>Decisão de engenharia</h2><p>Selecionei pedidos para incluir assuntos raros e testei a detecção de regressões em 77 temas.</p><div class="path">Logs → Embeddings → scikit-learn</div>
+<h2>Como escolhi as perguntas</h2><p>Simulei um histórico de uso com perguntas reais do Banking77 e frequências diferentes por tema. Comparei uma amostra aleatória com outra que agrupa perguntas semelhantes e inclui temas raros.</p><div class="path">Logs → Embeddings → scikit-learn</div>
 
-<h2>Resultados e limites</h2><p>As mensagens eram reais e as frequências foram simuladas. Os resultados valem para um classificador de temas.</p></div><div>
+<h2>O que o teste mostrou</h2><p>A seleção por grupos cobriu, em média, 66% dos temas e detectou 27 das 40 versões com falhas simuladas. A amostra aleatória cobriu 54% e detectou 24. O teste avalia um classificador de temas com tráfego simulado.</p></div><div>
 <div class="demo">
-<h2>Amostragem · cobertura média e falhas detectadas</h2><div class="options">
-<button type="button" data-value="54% · 24/40" aria-pressed="true">Aleatória</button>
-<button type="button" data-value="66% · 27/40" aria-pressed="false">Selecionada</button></div>
-<output aria-live="polite">54% · 24/40</output></div></div></div>
-<a href="small-model-intents.html">Próximo projeto · Ajuste fino em um notebook →</a></article></main>
+<h2>Cobertura média de temas e versões com falhas detectadas</h2><div class="options">
+<button type="button" data-value="54% dos temas · 24 de 40 falhas" aria-pressed="true">Aleatória</button>
+<button type="button" data-value="66% dos temas · 27 de 40 falhas" aria-pressed="false">Por grupos</button></div>
+<output aria-live="polite">54% dos temas · 24 de 40 falhas</output></div></div></div>
+<a href="small-model-intents.html">Próximo projeto · Ajuste fino ou regressão logística? →</a></article></main>
 
 <footer id="contact"><div><small>Contato</small>
-<h2>Vamos conversar sobre seu projeto?</h2>
+<h2>Quer conversar sobre dados ou IA?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a></div></footer>
 </div></body></html>

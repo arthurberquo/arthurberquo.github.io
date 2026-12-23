@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Public medicine prices | Arthur Berquó</title>
-<meta name="description" content="How much do public buyers pay for the same medicine?">
+<title>Medicine prices in public procurement | Arthur Berquó</title>
+<meta name="description" content="We tested how much extreme prices affect comparisons across government purchases.">
 <link rel="canonical" href="https://arthurberquo.github.io/precos-medicamentos-brasil.html">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/precos-medicamentos-brasil.html">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/precos-medicamentos-brasil.html">
-<meta property="og:title" content="Public medicine prices | Arthur Berquó">
-<meta property="og:description" content="How much do public buyers pay for the same medicine?">
+<meta property="og:title" content="Medicine prices in public procurement | Arthur Berquó">
+<meta property="og:description" content="We tested how much extreme prices affect comparisons across government purchases.">
 <meta property="og:url" content="https://arthurberquo.github.io/precos-medicamentos-brasil.html">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,24 +23,24 @@
 <nav><a href="index.html#data">Data</a><a href="index.html#projects">AI</a><a href="index.html#contact">Contact</a>
 <a class="language" href="pt/precos-medicamentos-brasil.html" hreflang="pt-BR">PT</a></nav></header>
 <main>
-<article><a href="index.html#data">← All projects</a>
+<article><a href="index.html#data">← Back to projects</a>
 <small>Aule Data / Airflow · PostgreSQL · dbt · Docker</small>
 
-<h1>Public medicine prices</h1><p class="question">How much do public buyers pay for the same medicine?</p>
-<div class="links"><a class="primary" href="https://github.com/auledata-ai/precos-medicamentos-brasil">View code ↗</a><a href="https://auledata-ai.github.io/precos-medicamentos-brasil/">Open dashboard ↗</a></div>
+<h1>Medicine prices in public procurement</h1><p class="question">When two agencies buy the same medicine, how much do extreme prices affect the comparison?</p>
+<div class="links"><a class="primary" href="https://github.com/auledata-ai/precos-medicamentos-brasil">Code on GitHub ↗</a><a href="https://auledata-ai.github.io/precos-medicamentos-brasil/">Open dashboard ↗</a></div>
 <div class="detail"><div>
-<h2>Engineering decision</h2><p>Compare the same product, pack size and year. Quality checks excluded 8,671 records, leaving 563,881 purchases for analysis.</p><div class="path">Compras.gov.br → Airflow → PostgreSQL → dbt</div>
+<h2>Matching comparable purchases</h2><p>We used Airflow to collect records from Brazil’s public procurement portal, Compras.gov.br. Quality checks excluded 8,671 incomplete or invalid records. We grouped the remaining 563,881 by product, pack size and year.</p><div class="path">Compras.gov.br → Airflow → PostgreSQL → dbt</div>
 
-<h2>Results and limits</h2><p>Removing prices above 100 times the median moved the aggregate by just 0.16 percentage points. A high price alone cannot establish overbilling.</p></div><div>
+<h2>What we found</h2><p>Removing prices above 100 times the median changed the overall measure of price dispersion by just 0.16 percentage points. Among prices over 1,000 times the median, 70.8% of records listed a quantity of one. That pattern warrants checking the original orders for data entry errors.</p></div><div>
 <div class="demo">
-<h2>Share of records with quantity equal to one</h2><div class="options">
+<h2>What share of records list a quantity of one?</h2><div class="options">
 <button type="button" data-value="0.50%" aria-pressed="true">All purchases</button>
 <button type="button" data-value="70.8%" aria-pressed="false">Above 1,000× the median</button></div>
 <output aria-live="polite">0.50%</output></div></div></div>
-<a href="saneamento-saude-brasil.html">Next project · Sanitation and health →</a></article></main>
+<a href="saneamento-saude-brasil.html">Next project · Sewer coverage and hospital admissions →</a></article></main>
 
 <footer id="contact"><div><small>Contact</small>
-<h2>Let’s talk about your project.</h2>
+<h2>Have a data or AI project in mind?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Profile PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Download profile ↓</a></div></footer>
 </div></body></html>

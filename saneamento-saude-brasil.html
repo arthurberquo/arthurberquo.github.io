@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sanitation and health | Arthur Berquó</title>
-<meta name="description" content="How do hospital admission rates vary with sewer coverage in Brazil?">
+<title>Sewer coverage and hospital admissions | Arthur Berquó</title>
+<meta name="description" content="We linked public hospital and census records to compare admission rates within each region.">
 <link rel="canonical" href="https://arthurberquo.github.io/saneamento-saude-brasil.html">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/saneamento-saude-brasil.html">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/saneamento-saude-brasil.html">
-<meta property="og:title" content="Sanitation and health | Arthur Berquó">
-<meta property="og:description" content="How do hospital admission rates vary with sewer coverage in Brazil?">
+<meta property="og:title" content="Sewer coverage and hospital admissions | Arthur Berquó">
+<meta property="og:description" content="We linked public hospital and census records to compare admission rates within each region.">
 <meta property="og:url" content="https://arthurberquo.github.io/saneamento-saude-brasil.html">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,27 +23,27 @@
 <nav><a href="index.html#data">Data</a><a href="index.html#projects">AI</a><a href="index.html#contact">Contact</a>
 <a class="language" href="pt/saneamento-saude-brasil.html" hreflang="pt-BR">PT</a></nav></header>
 <main>
-<article><a href="index.html#data">← All projects</a>
+<article><a href="index.html#data">← Back to projects</a>
 <small>Aule Data / Python · DATASUS · IBGE</small>
 
-<h1>Sanitation and health</h1><p class="question">How do hospital admission rates vary with sewer coverage in Brazil?</p>
-<div class="links"><a class="primary" href="https://github.com/auledata-ai/saneamento-saude-brasil">View code ↗</a><a href="https://auledata-ai.github.io/saneamento-saude-brasil/">Open dashboard ↗</a></div>
+<h1>Sewer coverage and hospital admissions</h1><p class="question">How do admission rates for sanitation-related diseases vary with access to sewer systems?</p>
+<div class="links"><a class="primary" href="https://github.com/auledata-ai/saneamento-saude-brasil">Code on GitHub ↗</a><a href="https://auledata-ai.github.io/saneamento-saude-brasil/">Open dashboard ↗</a></div>
 <div class="detail"><div>
-<h2>Engineering decision</h2><p>Join 2023 and 2024 hospital records to the 2022 census by municipality. Compare groups within each region to account for geographic differences.</p><div class="path">DATASUS + IBGE → Python → CSV</div>
+<h2>How we grouped municipalities</h2><p>We linked 2023 and 2024 admissions in Brazil’s public health system to population and sewer coverage data from the 2022 census. Within each region, we ranked municipalities by coverage and split them into three roughly equal groups.</p><div class="path">DATASUS + IBGE → Python → CSV</div>
 
-<h2>Results and limits</h2><p>Rates differ across coverage groups. Municipal comparisons alone cannot establish what caused an individual admission.</p></div><div>
+<h2>What we found</h2><p>In Northeast Brazil in 2024, the lowest coverage group recorded 375.4 admissions per 100,000 residents, compared with 80.4 in the highest coverage group. The study cannot isolate the effect of sanitation from other factors.</p></div><div>
 <div class="demo" data-chart="health">
-<h2>2024 admissions per 100,000 people for sanitation-related diseases. Lowest to highest sewer coverage thirds.</h2><div class="options regions">
+<h2>Admissions per 100,000 residents in 2024 by sewer coverage</h2><div class="options regions">
 <button type="button" data-value="219.4 · 306.5 · 120.1" aria-pressed="true">North</button>
 <button type="button" data-value="375.4 · 149.5 · 80.4" aria-pressed="false">Northeast</button>
 <button type="button" data-value="214.1 · 124.6 · 80.8" aria-pressed="false">Central-West</button>
 <button type="button" data-value="64.3 · 50.0 · 33.5" aria-pressed="false">Southeast</button>
 <button type="button" data-value="176.2 · 84.5 · 49.5" aria-pressed="false">South</button></div>
 <output aria-live="polite">219.4 · 306.5 · 120.1</output><div class="bars" aria-hidden="true"></div></div></div></div>
-<a href="grounded-docs-rag.html">Next project · RAG with verified citations →</a></article></main>
+<a href="grounded-docs-rag.html">Next project · RAG with source checks →</a></article></main>
 
 <footer id="contact"><div><small>Contact</small>
-<h2>Let’s talk about your project.</h2>
+<h2>Have a data or AI project in mind?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Profile PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Download profile ↓</a></div></footer>
 </div></body></html>

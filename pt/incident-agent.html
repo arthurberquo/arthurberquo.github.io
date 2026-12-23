@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Recuperação de um agente de IA | Arthur Berquó</title>
-<meta name="description" content="Um agente consegue retomar uma investigação sem duplicar chamados?">
+<title>Agente de IA após uma falha | Arthur Berquó</title>
+<meta name="description" content="Interrompi um agente durante a investigação de uma falha de carga para descobrir quando ele abriria chamados em duplicidade.">
 <link rel="canonical" href="https://arthurberquo.github.io/pt/incident-agent.html">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/incident-agent.html">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/incident-agent.html">
-<meta property="og:title" content="Recuperação de um agente de IA | Arthur Berquó">
-<meta property="og:description" content="Um agente consegue retomar uma investigação sem duplicar chamados?">
+<meta property="og:title" content="Agente de IA após uma falha | Arthur Berquó">
+<meta property="og:description" content="Interrompi um agente durante a investigação de uma falha de carga para descobrir quando ele abriria chamados em duplicidade.">
 <meta property="og:url" content="https://arthurberquo.github.io/pt/incident-agent.html">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,24 +23,24 @@
 <nav><a href="index.html#data">Dados</a><a href="index.html#projects">IA</a><a href="index.html#contact">Contato</a>
 <a class="language" href="../incident-agent.html" hreflang="en">EN</a></nav></header>
 <main>
-<article><a href="index.html#projects">← Todos os projetos</a>
+<article><a href="index.html#projects">← Voltar aos projetos</a>
 <small>Arthur Berquó / LangGraph · SQLite · DuckDB</small>
 
-<h1>Recuperação de um agente de IA</h1><p class="question">Um agente consegue retomar uma investigação sem duplicar chamados?</p>
-<div class="links"><a class="primary" href="https://github.com/arthurberquo/incident-agent">Ver código ↗</a></div>
+<h1>Agente de IA após uma falha</h1><p class="question">Um agente abriu um chamado e parou antes de salvar o próprio estado. Como evitar que ele abra outro ao reiniciar?</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/incident-agent">Código no GitHub ↗</a></div>
 <div class="detail"><div>
-<h2>Decisão de engenharia</h2><p>Gravei um comprovante junto a cada ação. O agente consulta esse registro ao reiniciar e aguarda aprovação humana para isolar os voos.</p><div class="path">ANAC → DuckDB → LangGraph → SQLite</div>
+<h2>O que o agente consulta ao reiniciar</h2><p>No banco de teste, gravei cada ação e seu comprovante na mesma transação. Ao retomar o trabalho, o agente consulta esse histórico antes de agir. Para isolar registros de voo, ele também precisa de aprovação humana.</p><div class="path">ANAC → DuckDB → LangGraph → SQLite</div>
 
-<h2>Resultados e limites</h2><p>Só com estado salvo, 25 de 29 execuções reproduziram o resultado esperado. O registro eliminou quatro duplicações. Serviços externos precisariam de chaves de idempotência.</p></div><div>
+<h2>O que o teste mostrou</h2><p>Com apenas o estado salvo, quatro das 29 execuções duplicaram chamados. Com o registro de ações, as 29 reproduziram o resultado de uma execução sem interrupção. Para estender essa garantia a um serviço externo, ele precisaria reconhecer pedidos repetidos.</p></div><div>
 <div class="demo">
-<h2>Simulação · Isolar 4.000 registros de voo?</h2><div class="options">
-<button type="button" data-value="Ação registrada. Ao reiniciar, o agente pula esta etapa." aria-pressed="true">Aprovar</button>
+<h2>Simulação · Isolar 4.000 registros de voo para análise?</h2><div class="options">
+<button type="button" data-value="O agente isola os registros e salva a confirmação. Se reiniciar, não repete a ação." aria-pressed="true">Aprovar</button>
 <button type="button" data-value="Nenhum registro movido. O agente aguarda outro plano." aria-pressed="false">Recusar</button></div>
-<output aria-live="polite">Ação registrada. Ao reiniciar, o agente pula esta etapa.</output></div></div></div>
-<a href="guarded-sql.html">Próximo projeto · Controles para texto em SQL →</a></article></main>
+<output aria-live="polite">O agente isola os registros e salva a confirmação. Se reiniciar, não repete a ação.</output></div></div></div>
+<a href="guarded-sql.html">Próximo projeto · Validação de SQL gerado por IA →</a></article></main>
 
 <footer id="contact"><div><small>Contato</small>
-<h2>Vamos conversar sobre seu projeto?</h2>
+<h2>Quer conversar sobre dados ou IA?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a></div></footer>
 </div></body></html>

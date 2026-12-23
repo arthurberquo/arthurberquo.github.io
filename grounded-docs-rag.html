@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RAG with verified citations | Arthur Berquó</title>
-<meta name="description" content="Can a reader check the source of each answer?">
+<title>RAG with source checks | Arthur Berquó</title>
+<meta name="description" content="I tested how to retrieve supporting passages and verify quotes against the original text.">
 <link rel="canonical" href="https://arthurberquo.github.io/grounded-docs-rag.html">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/grounded-docs-rag.html">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/grounded-docs-rag.html">
-<meta property="og:title" content="RAG with verified citations | Arthur Berquó">
-<meta property="og:description" content="Can a reader check the source of each answer?">
+<meta property="og:title" content="RAG with source checks | Arthur Berquó">
+<meta property="og:description" content="I tested how to retrieve supporting passages and verify quotes against the original text.">
 <meta property="og:url" content="https://arthurberquo.github.io/grounded-docs-rag.html">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,31 +23,31 @@
 <nav><a href="index.html#data">Data</a><a href="index.html#projects">AI</a><a href="index.html#contact">Contact</a>
 <a class="language" href="pt/grounded-docs-rag.html" hreflang="pt-BR">PT</a></nav></header>
 <main>
-<article><a href="index.html#projects">← All projects</a>
+<article><a href="index.html#projects">← Back to projects</a>
 <small>Arthur Berquó / FastAPI · BM25 · RRF</small>
 
-<h1>RAG with verified citations</h1><p class="question">Can a reader check the source of each answer?</p>
-<div class="links"><a class="primary" href="https://github.com/arthurberquo/grounded-docs-rag">View code ↗</a></div>
+<h1>RAG with source checks</h1><p class="question">Across 52 questions about technical documentation, hybrid search found a supporting passage in the top five results 83% of the time.</p>
+<div class="links"><a class="primary" href="https://github.com/arthurberquo/grounded-docs-rag">Code on GitHub ↗</a></div>
 <div class="detail"><div>
-<h2>Engineering decision</h2><p>I combined keyword and vector search, then checked each quote against the source text. A matching quote still needs interpretation.</p><div class="path">BM25 + vectors → RRF → FastAPI</div>
+<h2>Retrieval and quote verification</h2><p>I combined BM25 keyword search with vector search. After the model generates an answer, the system checks each quote against the source and drops claims whose quoted text is missing.</p><div class="path">BM25 + vectors → RRF → FastAPI</div>
 
-<h2>Results and limits</h2><p>Reranking improved paraphrase retrieval from 50% to 61% but left average recall unchanged. The test used 52 questions written from the docs.</p></div><div>
+<h2>What the test showed</h2><p>Reranking improved retrieval for paraphrased questions from 50% to 61%. Overall recall stayed at 83% while median latency rose from 5 to 247 ms. This measures retrieval. Whether the answer interprets the passage correctly is a separate question.</p></div><div>
 <div class="demo">
-<h2>Retrieval benchmark · recall@5 and median latency</h2><div class="options">
+<h2>Top-five retrieval rate and median search time</h2><div class="options">
 <button type="button" data-value="79% · 1 ms" aria-pressed="true">Keywords</button>
 <button type="button" data-value="69% · 3 ms" aria-pressed="false">Vectors</button>
 <button type="button" data-value="83% · 5 ms" aria-pressed="false">Hybrid</button>
-<button type="button" data-value="83% · 247 ms" aria-pressed="false">Reranked</button></div>
+<button type="button" data-value="83% · 247 ms" aria-pressed="false">Hybrid with reranking</button></div>
 <output aria-live="polite">79% · 1 ms</output></div>
 <div class="demo">
-<h2>Citation check · illustrative answers about Delta Lake clustering columns</h2><div class="options">
+<h2>Example · How many clustering columns does Delta Lake allow?</h2><div class="options">
 <button type="button" data-value="Verified excerpt · “You can specify up to 4 clustering columns.”" aria-pressed="true">Up to four</button>
 <button type="button" data-value="No matching quote. Claim removed." aria-pressed="false">Unlimited</button></div>
 <output aria-live="polite">Verified excerpt · “You can specify up to 4 clustering columns.”</output></div></div></div>
-<a href="incident-agent.html">Next project · Crash recovery for an AI agent →</a></article></main>
+<a href="incident-agent.html">Next project · AI agent recovery →</a></article></main>
 
 <footer id="contact"><div><small>Contact</small>
-<h2>Let’s talk about your project.</h2>
+<h2>Have a data or AI project in mind?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Profile PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Download profile ↓</a></div></footer>
 </div></body></html>

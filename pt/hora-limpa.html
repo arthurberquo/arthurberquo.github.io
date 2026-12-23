@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Energia e carbono | Arthur Berquó</title>
-<meta name="description" content="Em que horário a energia é mais limpa em 12 redes do Brasil e dos EUA?">
+<title>Emissões da geração elétrica | Arthur Berquó</title>
+<meta name="description" content="Comparamos como a intensidade de carbono varia ao longo do dia em 12 regiões do Brasil e dos EUA.">
 <link rel="canonical" href="https://arthurberquo.github.io/pt/hora-limpa.html">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/hora-limpa.html">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/hora-limpa.html">
-<meta property="og:title" content="Energia e carbono | Arthur Berquó">
-<meta property="og:description" content="Em que horário a energia é mais limpa em 12 redes do Brasil e dos EUA?">
+<meta property="og:title" content="Emissões da geração elétrica | Arthur Berquó">
+<meta property="og:description" content="Comparamos como a intensidade de carbono varia ao longo do dia em 12 regiões do Brasil e dos EUA.">
 <meta property="og:url" content="https://arthurberquo.github.io/pt/hora-limpa.html">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -23,24 +23,24 @@
 <nav><a href="index.html#data">Dados</a><a href="index.html#projects">IA</a><a href="index.html#contact">Contato</a>
 <a class="language" href="../hora-limpa.html" hreflang="en">EN</a></nav></header>
 <main>
-<article><a href="index.html#data">← Todos os projetos</a>
+<article><a href="index.html#data">← Voltar aos projetos</a>
 <small>Aule Data / Databricks · Lakeflow · Genie</small>
 
-<h1>Energia e carbono</h1><p class="question">Em que horário a energia é mais limpa em 12 redes do Brasil e dos EUA?</p>
-<div class="links"><a class="primary" href="https://github.com/auledata-ai/hora-limpa">Ver código ↗</a><a href="https://github.com/auledata-ai/hora-limpa/blob/main/FINDINGS.md">Resultados ↗</a></div>
+<h1>Emissões da geração elétrica</h1><p class="question">Em que horário a geração de eletricidade emite menos carbono por kWh? A resposta mudou em três redes entre 2023 e 2025.</p>
+<div class="links"><a class="primary" href="https://github.com/auledata-ai/hora-limpa">Código no GitHub ↗</a><a href="https://github.com/auledata-ai/hora-limpa/blob/main/FINDINGS.md">Resultados ↗</a></div>
 <div class="detail"><div>
-<h2>Decisão de engenharia</h2><p>Para comparar as horas, as duas fontes precisam classificar os combustíveis da mesma forma. O pipeline harmoniza essas categorias antes de calcular a intensidade de carbono.</p><div class="path">Lakeflow Job → Bronze → Silver → Gold → Genie</div>
+<h2>Como comparar duas fontes</h2><p>As bases brasileira e americana agrupam os combustíveis de maneiras diferentes. No Databricks, padronizamos as categorias antes de calcular as emissões por kWh em cada hora e região.</p><div class="path">Lakeflow Job → Bronze → Silver → Gold → Genie</div>
 
-<h2>Resultados e limites</h2><p>A intensidade média no Meio-Oeste americano foi 12,1 vezes a do Nordeste brasileiro. As médias regionais escondem variações por hora.</p></div><div>
+<h2>O que encontramos</h2><p>Em três redes, a geração era mais limpa de madrugada em 2023 e ao meio-dia em 2025. O gráfico mostra outra diferença, a geográfica. Na média dos três anos, a intensidade de carbono no Meio-Oeste dos EUA foi 12,1 vezes a do Nordeste brasileiro.</p></div><div>
 <div class="demo" data-chart="energy">
-<h2>Intensidade média de carbono, 2023–2025 · g CO₂e/kWh</h2><div class="options">
+<h2>Emissões médias por região · 2023 a 2025 · g CO₂e/kWh</h2><div class="options">
 <button type="button" data-value="Nordeste 34.6 · Sudeste 59.9 · Sul 93.0 · Norte 133.5" aria-pressed="true">Brasil</button>
 <button type="button" data-value="BPAT 61.3 · CISO 239.7 · NYIS 267.2 · ISNE 299 · ERCO 325.6 · FPL 333.8 · PJM 344.9 · MISO 417.6" aria-pressed="false">EUA</button></div>
 <output aria-live="polite">Nordeste 34.6 · Sudeste 59.9 · Sul 93.0 · Norte 133.5</output><div class="bars" aria-hidden="true"></div></div></div></div>
-<a href="precos-medicamentos-brasil.html">Próximo projeto · Medicamentos em compras públicas →</a></article></main>
+<a href="precos-medicamentos-brasil.html">Próximo projeto · Preços de medicamentos →</a></article></main>
 
 <footer id="contact"><div><small>Contato</small>
-<h2>Vamos conversar sobre seu projeto?</h2>
+<h2>Quer conversar sobre dados ou IA?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a></div></footer>
 </div></body></html>

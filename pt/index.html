@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arthur Berquó | Engenheiro de dados e IA</title>
-<meta name="description" content="Construo plataformas de dados na Aule Data e testo quando vale a pena usar IA.">
+<meta name="description" content="Arthur Berquó, engenheiro de dados e IA e fundador da Aule Data. Conheça três estudos com dados públicos e seis projetos de IA com código e resultados.">
 <link rel="canonical" href="https://arthurberquo.github.io/pt/">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/">
 <meta property="og:title" content="Arthur Berquó | Engenheiro de dados e IA">
-<meta property="og:description" content="Construo plataformas de dados na Aule Data e testo quando vale a pena usar IA.">
+<meta property="og:description" content="Arthur Berquó, engenheiro de dados e IA e fundador da Aule Data. Conheça três estudos com dados públicos e seis projetos de IA com código e resultados.">
 <meta property="og:url" content="https://arthurberquo.github.io/pt/">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,56 +25,56 @@
 <main>
 <section class="hero">
 <div><small>Engenheiro de dados e IA</small>
-<h1>Arthur <br>Berquó<span>.</span></h1><p>Construo plataformas de dados na Aule Data e testo quando vale a pena usar IA.</p>
+<h1>Arthur <br>Berquó<span>.</span></h1><p>Construo plataformas de dados e testo sistemas de IA. Meço onde eles erram, quanto tempo levam e quando uma solução mais simples funciona melhor.</p>
 <p>Fundador da <a href="https://auledata.com.br/">Aule Data ↗</a> · Florianópolis, Brasil</p>
-<div class="links"><a class="primary" href="#data">Ver projetos ↓</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a></div></div>
+<div class="links"><a class="primary" href="#data">Ver projetos ↓</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a></div></div>
 <div class="demo pipeline">
-<h2>Medicamentos · Fluxo de dados</h2>
+<h2>Compras públicas de medicamentos</h2>
 <div class="flow">
-<button data-value="Airflow · Compras.gov.br · Coleta de compras de medicamentos na API do governo brasileiro." aria-pressed="true">01 · Coleta</button>
-<button data-value="PostgreSQL · dbt · Exclusão de 8.671 registros com campos ausentes ou inválidos." aria-pressed="false">02 · Validação</button>
-<button data-value="Painel de preços · Comparação de 563.881 compras por produto, embalagem e ano." aria-pressed="false">03 · Análise</button></div>
-<output aria-live="polite">Airflow · Compras.gov.br · Coleta de compras de medicamentos na API do governo brasileiro.</output>
+<button data-value="O Airflow coleta os preços de medicamentos na API do Compras.gov.br." aria-pressed="true">01 · Coleta</button>
+<button data-value="Os testes de qualidade identificam 8.671 registros com dados ausentes ou inválidos." aria-pressed="false">02 · Validação</button>
+<button data-value="O painel compara os 563.881 registros válidos por produto, embalagem e ano." aria-pressed="false">03 · Análise</button></div>
+<output aria-live="polite">O Airflow coleta os preços de medicamentos na API do Compras.gov.br.</output>
 <a href="precos-medicamentos-brasil.html">Explorar o estudo ↗</a></div></section>
 <section id="data"><small>01 / Aule Data</small>
 
 <h2>Pesquisas com dados públicos</h2><div class="cards">
 <a class="card" href="hora-limpa.html">
-<h3>Energia e carbono ↗</h3><div class="number">19 mi <span>registros de geração</span></div><p>Em que horário a energia é mais limpa em 12 redes do Brasil e dos EUA?</p><div class="tech">Databricks · Lakeflow · Genie</div></a>
+<h3>Emissões da geração elétrica ↗</h3><div class="number">19 mi <span>registros de geração elétrica</span></div><p>Comparamos como a intensidade de carbono varia ao longo do dia em 12 regiões do Brasil e dos EUA.</p><div class="tech">Databricks · Lakeflow · Genie</div></a>
 <a class="card" href="precos-medicamentos-brasil.html">
-<h3>Medicamentos em compras públicas ↗</h3><div class="number">572 mil <span>registros de compra</span></div><p>Quanto órgãos públicos pagam pelo mesmo medicamento?</p><div class="tech">Airflow · PostgreSQL · dbt · Docker</div></a>
+<h3>Preços de medicamentos ↗</h3><div class="number">572 mil <span>registros coletados</span></div><p>Investigamos quanto os preços extremos influenciam a comparação entre compras públicas.</p><div class="tech">Airflow · PostgreSQL · dbt · Docker</div></a>
 <a class="card" href="saneamento-saude-brasil.html">
-<h3>Saneamento e saúde ↗</h3><div class="number">5.570 <span>municípios</span></div><p>Como as taxas de internação variam com a cobertura de esgoto no Brasil?</p><div class="tech">Python · DATASUS · IBGE</div></a></div></section>
+<h3>Esgoto e internações no SUS ↗</h3><div class="number">5.570 <span>municípios brasileiros</span></div><p>Cruzamos dados do SUS e do Censo para comparar taxas de internação dentro de cada região.</p><div class="tech">Python · DATASUS · IBGE</div></a></div></section>
 <section id="projects"><small>02 / Projetos pessoais</small>
 
 <h2>Engenharia de IA</h2><div class="cards">
 <a class="card" id="rag" href="grounded-docs-rag.html">
-<h3>RAG com citações verificadas ↗</h3><div class="number">83% <span>recall nos cinco primeiros</span></div><p>O leitor consegue conferir a fonte de cada resposta?</p><div class="tech">FastAPI · BM25 · RRF</div></a>
+<h3>RAG com fontes verificáveis ↗</h3><div class="number">83% <span>das buscas com a fonte no top 5</span></div><p>Testei como encontrar o trecho que sustenta uma resposta e conferir se a citação existe na fonte.</p><div class="tech">FastAPI · BM25 · RRF</div></a>
 <a class="card" href="incident-agent.html">
-<h3>Recuperação de um agente de IA ↗</h3><div class="number">29/29 <span>recuperações corretas</span></div><p>Um agente consegue retomar uma investigação sem duplicar chamados?</p><div class="tech">LangGraph · SQLite · DuckDB</div></a>
+<h3>Agente de IA após uma falha ↗</h3><div class="number">29/29 <span>execuções retomadas sem duplicação</span></div><p>Interrompi um agente durante a investigação de uma falha de carga para descobrir quando ele abriria chamados em duplicidade.</p><div class="tech">LangGraph · SQLite · DuckDB</div></a>
 <a class="card" href="guarded-sql.html">
-<h3>Controles para texto em SQL ↗</h3><div class="number">43/43 <span>casos bloqueados</span></div><p>Como limitar as consultas de um assistente de dados?</p><div class="tech">sqlglot · DuckDB · FastAPI</div></a>
+<h3>Validação de SQL gerado por IA ↗</h3><div class="number">43/43 <span>consultas de risco bloqueadas no teste</span></div><p>Comparei um filtro de palavras com a análise da estrutura de cada consulta antes da execução.</p><div class="tech">sqlglot · DuckDB · FastAPI</div></a>
 <a class="card" href="semantic-cache.html">
-<h3>Cache semântico ↗</h3><div class="number">1,0% <span>respostas incorretas</span></div><p>Quantas chamadas podemos evitar dentro do limite de erros?</p><div class="tech">NumPy · SQLite · FastAPI</div></a>
+<h3>Cache semântico ↗</h3><div class="number">1,0% <span>de erros no total de solicitações</span></div><p>Medi quantas chamadas ao modelo consegui evitar ao reutilizar respostas para perguntas semelhantes.</p><div class="tech">NumPy · SQLite · FastAPI</div></a>
 <a class="card" href="evals-from-logs.html">
-<h3>Avaliações a partir de logs ↗</h3><div class="number">27/40 <span>versões com falhas detectadas</span></div><p>Quais 100 pedidos deveriam testar a próxima versão?</p><div class="tech">scikit-learn · Embeddings</div></a>
+<h3>Testes com perguntas reais ↗</h3><div class="number">27/40 <span>versões com falhas detectadas</span></div><p>Comparei duas formas de escolher 100 perguntas para detectar falhas em temas pouco frequentes.</p><div class="tech">scikit-learn · Embeddings</div></a>
 <a class="card" href="small-model-intents.html">
-<h3>Ajuste fino em um notebook ↗</h3><div class="number">90,1% <span>acerto do modelo simples</span></div><p>Vale ajustar um modelo para classificar 77 intenções bancárias?</p><div class="tech">PyTorch · PEFT · Transformers</div></a></div></section>
+<h3>Ajuste fino ou regressão logística? ↗</h3><div class="number">90,1% <span>de acerto com regressão logística</span></div><p>Comparei o tempo de resposta e o acerto de três modelos ao classificar perguntas bancárias em um notebook.</p><div class="tech">PyTorch · PEFT · Transformers</div></a></div></section>
 
 <section id="decisions"><small>03 / Decisões de engenharia</small>
 
-<h2>Quando o modelo simples vence</h2>
-<div class="detail"><div><p>Eu escolheria regressão logística nesta tarefa. Teve maior acerto e foi cerca de 20 vezes mais rápida. O teste teve uma execução de treino em um notebook.</p><a href="small-model-intents.html">Ver o experimento ↗</a></div>
-<div class="plot"><small>Acerto · Banking77</small>
+<h2>Por que eu usaria regressão logística</h2>
+<div class="detail"><div><p>Para identificar o assunto de uma pergunta bancária, a regressão logística com embeddings acertou 90,1% dos casos e levou 3 ms por pergunta. Com LoRA, o modelo ajustado acertou 85,1% e levou 62 ms no mesmo notebook.</p><a href="small-model-intents.html">Ver a comparação ↗</a></div>
+<div class="plot"><small>Banking77 · acerto e tempo por pergunta</small>
 <div>Base <b>19,3% · 61 ms</b><i style="width:19.3%"></i></div><div>LoRA <b>85,1% · 62 ms</b><i style="width:85.1%"></i></div><div>Regressão logística <b>90,1% · 3 ms</b><i style="width:90.1%"></i></div></div></div></section>
 
-<section class="work"><small>04 / Experiência</small>
-<h2>Da fonte dos dados à avaliação dos modelos</h2>
-<p>Na Aule Data, nossas pesquisas públicas cobrem compras, energia e saúde pública. Meus projetos pessoais exploram como verificar fontes, recuperar tarefas interrompidas e medir erros dos modelos.</p>
-<div class="links"><a href="precos-medicamentos-brasil.html"><img alt="" src="../assets/airflow.png">Airflow ↗</a><a href="hora-limpa.html"><img alt="" src="../assets/databricks.png">Databricks ↗</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo?tab=repositories">Repositórios públicos ↗</a><a href="https://github.com/arthurberquo?tab=overview">Atividade no GitHub ↗</a></div></section></main>
+<section class="work"><small>04 / Como trabalho</small>
+<h2>O que verifico antes de confiar no resultado</h2>
+<p>Na Aule Data, confiro se as fontes medem a mesma coisa antes de combinar os dados. Nos meus projetos de IA, comparo cada solução com uma alternativa mais simples e registro em quais casos ela falha.</p>
+<div class="links"><a href="precos-medicamentos-brasil.html"><img alt="" src="../assets/airflow.png">Compras com Airflow ↗</a><a href="hora-limpa.html"><img alt="" src="../assets/databricks.png">Energia com Databricks ↗</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo?tab=repositories">Repositórios públicos ↗</a><a href="https://github.com/arthurberquo?tab=overview">Atividade no GitHub ↗</a></div></section></main>
 
 <footer id="contact"><div><small>Contato</small>
-<h2>Vamos conversar sobre seu projeto?</h2>
+<h2>Quer conversar sobre dados ou IA?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
-<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil PDF ↓</a></div></footer>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a></div></footer>
 </div></body></html>
