@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclusa: ingestão governada para Databricks | Arthur Berquó</title>
+<meta name="description" content="Como a Eclusa, by Aule, carrega cada dataset a partir de uma linha de configuração, verifica antes da escrita e mantém tudo no workspace Databricks do cliente.">
+<link rel="canonical" href="https://arthurberquo.github.io/pt/eclusa.html">
+<link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/eclusa.html">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/eclusa.html">
+<link rel="alternate" hreflang="x-default" href="https://arthurberquo.github.io/eclusa.html">
+<meta property="og:title" content="Eclusa: ingestão governada para Databricks | Arthur Berquó">
+<meta property="og:description" content="Como a Eclusa, by Aule, carrega cada dataset a partir de uma linha de configuração, verifica antes da escrita e mantém tudo no workspace Databricks do cliente.">
+<meta property="og:url" content="https://arthurberquo.github.io/pt/eclusa.html">
+<meta property="og:image" content="https://arthurberquo.github.io/og-pt.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="../style.css">
+<script src="../site.js" defer></script>
+</head>
+<body><a class="skip" href="#main">Ir para o conteúdo</a><div class="wrap">
+<header><a class="brand" href="index.html"><img src="../assets/arthur-berquo.svg" width="198" height="40" alt="Arthur Berquó"></a>
+<nav><a href="index.html#platform">Plataforma</a><a href="index.html#data">Dados</a><a href="index.html#projects">IA</a><a href="index.html#contact">Contato</a>
+<a class="language" href="../eclusa.html" hreflang="en">EN</a></nav></header>
+<main id="main">
+<article><a href="index.html#platform">← Voltar aos projetos</a>
+<small>Aule Data / Databricks · Unity Catalog · Lakeflow</small>
+
+<h1>Eclusa</h1><p class="question">A maioria dos times escreve um pipeline novo para cada fonte de dados. O que muda quando cada dataset vira uma linha de configuração?</p>
+<div class="links"><a class="primary" href="https://auledata.com.br/eclusa">Página do produto ↗</a></div>
+<div class="detail"><div>
+<h2>Como um dataset é carregado</h2><p>A Eclusa, by Aule, é instalada como um pacote Python no workspace Databricks do cliente. Um comando de setup cria o catálogo de controle no Unity Catalog. A partir daí, o engenheiro registra uma linha por dataset com fonte, destino, estratégia de carga e regras de qualidade. O motor valida a linha, carrega os dados e registra a execução.</p><div class="path">Linha de configuração → Contrato → Regras de qualidade → Bronze → Silver → Gold</div>
+
+<h2>Três escolhas de desenho</h2>
+<p><b>Uma linha por dataset, e não um pipeline por fonte.</b> Pipelines separados para CSV, ERP, API e planilha acabam com padrões diferentes em cada time. Com um motor único, carga, qualidade e auditoria funcionam do mesmo jeito em todos os datasets.</p>
+<p><b>Verificar antes da escrita, e não depois.</b> Um contrato tipado recusa a linha inválida antes de qualquer execução. Uma regra de qualidade bloqueante interrompe a carga antes da escrita, e o dado ruim não chega à tabela.</p>
+<p><b>Nada fora do workspace do cliente.</b> A configuração e a auditoria ficam em tabelas gerenciadas do Unity Catalog, sem mounts, caminhos fixos ou banco externo. A Aule não hospeda nem acessa os dados.</p>
+
+<h2>Em que ponto está</h2><p>A versão 2.0 está em validação com design partners. Ela lê nove formatos de fonte e oferece sete estratégias de carga. Os pipelines Lakeflow são gerados a partir da mesma configuração, e o time do cliente os publica com o Databricks CLI.</p></div><div>
+<figure class="arch"><figcaption>O caminho de uma carga</figcaption><small>Dentro do workspace Databricks do cliente</small>
+<ol><li>Linha de configuração<span>fonte, destino, estratégia de carga e regras de qualidade</span></li><li>Validação do contrato<span>a linha inválida para aqui, antes da execução</span></li><li>Leitura da fonte<span>nove formatos, entre eles CSV e Excel</span></li><li>Regras de qualidade<span>uma regra bloqueante interrompe a carga antes da escrita</span></li><li>Bronze → Silver → Gold<span>tabelas gerenciadas do Unity Catalog</span></li></ol>
+<p>Cada execução fica registrada com o seu run_id.</p></figure>
+<div class="demo">
+<h2>Simulação · O que acontece com a carga?</h2><div class="options">
+<button type="button" data-value="O contrato é validado, os dados são carregados e a execução fica registrada com o seu run_id." aria-pressed="true">Linha válida</button>
+<button type="button" data-value="A validação do contrato falha e a carga não começa." aria-pressed="false">Linha inválida</button>
+<button type="button" data-value="Uma regra de qualidade bloqueante interrompe a carga antes da escrita. A violação fica registrada." aria-pressed="false">Dado ruim</button></div>
+<output aria-live="polite">O contrato é validado, os dados são carregados e a execução fica registrada com o seu run_id.</output></div></div></div>
+<a href="hora-limpa.html">Próximo projeto · Emissões da geração elétrica →</a></article></main>
+
+<footer id="contact"><div><small>Contato</small>
+<h2>Tem um projeto de dados ou IA em mente?</h2>
+<a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a></div></footer>
+</div></body></html>

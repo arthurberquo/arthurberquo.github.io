@@ -135,3 +135,26 @@ footer h2{font-size:1.7rem;margin-bottom:.5rem}
  .layers .selected .mark{animation:trace .45s ease-out}
  @keyframes trace{from{opacity:.2;transform:translateY(-6px)}}
 }
+
+/* Platform case: the declared configuration and the path of a load */
+.config dl div{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding-top:1rem;font:500 .95rem/1.55 ui-monospace,monospace}
+.config dd{color:var(--accent)}
+.detail p b{color:var(--text);font-weight:600}
+.detail p+h2{margin-top:2rem}
+.arch{background:var(--panel);border:1px solid var(--line);border-radius:1.1rem;padding:clamp(1.25rem,2.3vw,2rem);margin-bottom:1rem}
+.arch figcaption{font-size:1.55rem;font-weight:590;line-height:1.2;letter-spacing:-.025em}
+.arch small{margin:.4rem 0 1.2rem}
+.arch ol{list-style:none;padding:0;display:grid;gap:1.7rem}
+.arch li{position:relative;border:1px solid var(--line);border-radius:.55rem;padding:.75rem 1rem;background:var(--bg);font-weight:550}
+.arch li span{display:block;font-weight:400;font-size:.92rem;color:var(--soft)}
+.arch li+li::before{content:"↓";position:absolute;top:-1.7rem;left:50%;transform:translateX(-50%);line-height:1.7rem;color:var(--accent)}
+.arch p{font-size:.92rem;margin:1.2rem 0 0}
+
+/* Card labels carry a full finding and can wrap. */
+.number span{line-height:1.35}
+
+/* Keyboard users can skip the header; the hero link gets a taller tap area. */
+.skip{position:absolute;left:1rem;top:-5rem;z-index:1;padding:.7rem 1rem;border-radius:9px;background:var(--text);color:var(--bg)}
+.skip:focus{top:1rem}
+.hero p a{position:relative}
+.hero p a::after{content:"";position:absolute;inset:-.75rem 0}

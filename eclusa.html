@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eclusa: governed ingestion for Databricks | Arthur Berquó</title>
+<meta name="description" content="How Eclusa, by Aule, loads each dataset from one configuration row, checks it before the write and keeps everything inside the customer’s Databricks workspace.">
+<link rel="canonical" href="https://arthurberquo.github.io/eclusa.html">
+<link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/eclusa.html">
+<link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/eclusa.html">
+<link rel="alternate" hreflang="x-default" href="https://arthurberquo.github.io/eclusa.html">
+<meta property="og:title" content="Eclusa: governed ingestion for Databricks | Arthur Berquó">
+<meta property="og:description" content="How Eclusa, by Aule, loads each dataset from one configuration row, checks it before the write and keeps everything inside the customer’s Databricks workspace.">
+<meta property="og:url" content="https://arthurberquo.github.io/eclusa.html">
+<meta property="og:image" content="https://arthurberquo.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
+<header><a class="brand" href="index.html"><img src="assets/arthur-berquo.svg" width="198" height="40" alt="Arthur Berquó"></a>
+<nav><a href="index.html#platform">Platform</a><a href="index.html#data">Data</a><a href="index.html#projects">AI</a><a href="index.html#contact">Contact</a>
+<a class="language" href="pt/eclusa.html" hreflang="pt-BR">PT</a></nav></header>
+<main id="main">
+<article><a href="index.html#platform">← Back to projects</a>
+<small>Aule Data / Databricks · Unity Catalog · Lakeflow</small>
+
+<h1>Eclusa</h1><p class="question">Most teams write a new pipeline for every data source. What changes when each dataset is one row of configuration instead?</p>
+<div class="links"><a class="primary" href="https://auledata.com.br/en-us/eclusa">Product page ↗</a></div>
+<div class="detail"><div>
+<h2>How a dataset gets loaded</h2><p>Eclusa, by Aule, is installed as a Python package in the customer’s Databricks workspace. A setup command creates the control catalog in Unity Catalog. From then on, an engineer registers one row per dataset with its source, target, load strategy and quality rules. The engine validates the row, loads the data and records the run.</p><div class="path">Configuration row → Contract check → Quality rules → Bronze → Silver → Gold</div>
+
+<h2>Three design choices</h2>
+<p><b>One row per dataset, not one pipeline per source.</b> Separate pipelines for CSV, ERP, API and spreadsheet sources drift apart across teams. With a single engine, loading, quality and auditing work the same way for every dataset.</p>
+<p><b>Check before the write, not after.</b> A typed contract rejects an invalid row before anything runs. A blocking quality rule stops the load before the write, so bad data does not reach the table.</p>
+<p><b>Nothing outside the customer’s workspace.</b> Configuration and audit records live in managed Unity Catalog tables, with no mounts, fixed paths or external database. Aule does not host or access the data.</p>
+
+<h2>Where it stands</h2><p>Version 2.0 is in validation with design partners. It reads nine source formats and offers seven load strategies. Lakeflow pipelines are generated from the same configuration, and the customer’s team publishes them with the Databricks CLI.</p></div><div>
+<figure class="arch"><figcaption>The path of a load</figcaption><small>Inside the customer’s Databricks workspace</small>
+<ol><li>Configuration row<span>source, target, load strategy and quality rules</span></li><li>Contract check<span>an invalid row stops here, before the run</span></li><li>Source read<span>nine formats, CSV and Excel among them</span></li><li>Quality rules<span>a blocking rule stops the load before the write</span></li><li>Bronze → Silver → Gold<span>managed Unity Catalog tables</span></li></ol>
+<p>Every run is recorded with its run_id.</p></figure>
+<div class="demo">
+<h2>Simulation · What happens to a load?</h2><div class="options">
+<button type="button" data-value="The contract check passes, the data is loaded and the run is recorded with its run_id." aria-pressed="true">Valid row</button>
+<button type="button" data-value="The contract check fails and the load does not start." aria-pressed="false">Invalid row</button>
+<button type="button" data-value="A blocking quality rule stops the load before the write. The violation is recorded." aria-pressed="false">Bad data</button></div>
+<output aria-live="polite">The contract check passes, the data is loaded and the run is recorded with its run_id.</output></div></div></div>
+<a href="hora-limpa.html">Next project · Power grid emissions →</a></article></main>
+
+<footer id="contact"><div><small>Contact</small>
+<h2>Have a data or AI project in mind?</h2>
+<a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
+<div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="arthur-en.pdf">Download profile ↓</a></div></footer>
+</div></body></html>

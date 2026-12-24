@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arthur Berquó | Data &amp; AI engineer</title>
-<meta name="description" content="Arthur Berquó, data and AI engineer and founder of Aule Data. Explore three public data studies and six AI projects with code and test results.">
+<title>Arthur Berquó | Data &amp; AI architect and engineer</title>
+<meta name="description" content="Arthur Berquó, data and AI architect and engineer, founder of Aule Data. A data platform, three public data studies and six AI projects with test results.">
 <link rel="canonical" href="https://arthurberquo.github.io/">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/">
-<meta property="og:title" content="Arthur Berquó | Data &amp; AI engineer">
-<meta property="og:description" content="Arthur Berquó, data and AI engineer and founder of Aule Data. Explore three public data studies and six AI projects with code and test results.">
+<link rel="alternate" hreflang="x-default" href="https://arthurberquo.github.io/">
+<meta property="og:title" content="Arthur Berquó | Data &amp; AI architect and engineer">
+<meta property="og:description" content="Arthur Berquó, data and AI architect and engineer, founder of Aule Data. A data platform, three public data studies and six AI projects with test results.">
 <meta property="og:url" content="https://arthurberquo.github.io/">
 <meta property="og:image" content="https://arthurberquo.github.io/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -17,17 +18,18 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="style.css">
 <script src="site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Arthur Berquó","url":"https://arthurberquo.github.io/","jobTitle":"Data and AI architect and engineer","address":{"@type":"PostalAddress","addressLocality":"Florianópolis","addressCountry":"BR"},"sameAs":["https://www.linkedin.com/in/arthur-masera-berquo/","https://github.com/arthurberquo"]}</script>
 </head>
-<body><div class="wrap">
+<body><a class="skip" href="#main">Skip to content</a><div class="wrap">
 <header><a class="brand" href="index.html"><img src="assets/arthur-berquo.svg" width="198" height="40" alt="Arthur Berquó"></a>
-<nav><a href="#data">Data</a><a href="#projects">AI</a><a href="#contact">Contact</a>
+<nav><a href="#platform">Platform</a><a href="#data">Data</a><a href="#projects">AI</a><a href="#contact">Contact</a>
 <a class="language" href="pt/index.html" hreflang="pt-BR">PT</a></nav></header>
-<main>
+<main id="main">
 <section class="hero">
-<div><small>Data &amp; AI engineer</small>
+<div><small>Data &amp; AI architect and engineer</small>
 <h1>Arthur <br>Berquó<span>.</span></h1><p>I build data platforms and test AI systems. I measure where they fail, how fast they run and when a simpler approach works better.</p>
 <p>Founder of <a href="https://auledata.com.br/en-us">Aule Data ↗</a> · Florianópolis, Brazil</p>
-<div class="links"><a class="primary" href="#data">Explore projects ↓</a><a download href="arthur-en.pdf">Download profile ↓</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a></div></div>
+<div class="links"><a class="primary" href="#platform">Explore projects ↓</a><a download href="arthur-en.pdf">Download profile ↓</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a></div></div>
 <div class="demo pipeline">
 <h2>Public medicine purchases</h2>
 <div class="flow">
@@ -36,16 +38,22 @@
 <button data-value="The dashboard compares 563,881 valid records by product, pack size and year." aria-pressed="false">03 · Analyze</button></div>
 <output aria-live="polite">Airflow collects medicine prices from Brazil’s public procurement API, Compras.gov.br.</output>
 <a href="precos-medicamentos-brasil.html">Explore this study ↗</a></div></section>
-<section id="data"><small>01 / Aule Data</small>
+<section id="platform"><small>01 / Aule Data</small>
+
+<h2>Data platform</h2>
+<div class="detail"><div><p>Eclusa, by Aule, is a governed ingestion platform for Databricks. An engineer registers one configuration row per dataset instead of writing a pipeline for each source. The engine validates the row, loads the data and records every run inside the customer’s workspace.</p><p>Version 2.0 is in validation with design partners.</p><a href="eclusa.html">See how it is designed ↗</a></div>
+<div class="plot config"><small>One dataset · declared configuration</small>
+<dl><div><dt>source.format</dt><dd>csv</dd></div><div><dt>load.strategy</dt><dd>merge</dd></div><div><dt>quality.severity</dt><dd>fail</dd></div></dl></div></div></section>
+<section id="data"><small>02 / Aule Data</small>
 
 <h2>Public data research</h2><div class="cards">
 <a class="card" href="hora-limpa.html">
-<h3>Power grid emissions ↗</h3><div class="number">19M <span>power generation records</span></div><p>We compared how the carbon intensity of electricity changes by hour across 12 regions in Brazil and the US.</p><div class="tech">Databricks · Lakeflow · Genie</div></a>
+<h3>Power grid emissions ↗</h3><div class="number">12.1× <span>average emissions per kWh, US Midwest versus Northeast Brazil</span></div><p>We used 19 million generation records to compare how the carbon intensity of electricity changes by hour across 12 regions in Brazil and the US.</p><div class="tech">Databricks · Lakeflow · Genie</div></a>
 <a class="card" href="precos-medicamentos-brasil.html">
-<h3>Medicine prices in public procurement ↗</h3><div class="number">572k <span>records collected</span></div><p>We tested how much extreme prices affect comparisons across government purchases.</p><div class="tech">Airflow · PostgreSQL · dbt · Docker</div></a>
+<h3>Medicine prices in public procurement ↗</h3><div class="number">70.8% <span>of prices above 1,000 times the median listed a quantity of one</span></div><p>We collected 572,000 government purchase records and tested how much extreme prices affect comparisons.</p><div class="tech">Airflow · PostgreSQL · dbt · Docker</div></a>
 <a class="card" href="saneamento-saude-brasil.html">
-<h3>Sewer coverage and hospital admissions ↗</h3><div class="number">5,570 <span>Brazilian municipalities</span></div><p>We linked public hospital and census records to compare admission rates within each region.</p><div class="tech">Python · DATASUS · IBGE</div></a></div></section>
-<section id="projects"><small>02 / Personal projects</small>
+<h3>Sewer coverage and hospital admissions ↗</h3><div class="number">375 vs 80 <span>admissions per 100,000 residents in Northeast Brazil in 2024, lowest versus highest sewer coverage</span></div><p>We linked public hospital and census records for 5,570 municipalities to compare admission rates within each region.</p><div class="tech">Python · DATASUS · IBGE</div></a></div></section>
+<section id="projects"><small>03 / Personal projects</small>
 
 <h2>AI engineering</h2><div class="cards">
 <a class="card" id="rag" href="grounded-docs-rag.html">
@@ -55,23 +63,26 @@
 <a class="card" href="guarded-sql.html">
 <h3>Validating AI-generated SQL ↗</h3><div class="number">43/43 <span>unsafe queries blocked in testing</span></div><p>I compared a keyword filter with a check that inspects the structure of each query before it runs.</p><div class="tech">sqlglot · DuckDB · FastAPI</div></a>
 <a class="card" href="semantic-cache.html">
-<h3>Semantic caching ↗</h3><div class="number">1.0% <span>error rate across all requests</span></div><p>I measured how many model calls I could skip by reusing answers to similar questions.</p><div class="tech">NumPy · SQLite · FastAPI</div></a>
+<h3>Semantic caching ↗</h3><div class="number">32.7% <span>of model calls avoided, with a 1.0% error rate</span></div><p>I measured how many model calls I could skip by reusing answers to similar questions.</p><div class="tech">NumPy · SQLite · FastAPI</div></a>
 <a class="card" href="evals-from-logs.html">
-<h3>Tests from real questions ↗</h3><div class="number">27/40 <span>faulty releases detected</span></div><p>I compared two ways to select 100 questions for testing a classifier on less frequent topics.</p><div class="tech">scikit-learn · Embeddings</div></a>
+<h3>Tests from real questions ↗</h3><div class="number">27/40 <span>faulty releases detected, versus 24 with random sampling</span></div><p>I compared two ways to select 100 questions for testing a classifier on less frequent topics.</p><div class="tech">scikit-learn · Embeddings</div></a>
 <a class="card" href="small-model-intents.html">
 <h3>Fine-tuning or logistic regression? ↗</h3><div class="number">90.1% <span>accuracy with logistic regression</span></div><p>I compared accuracy and response time for three ways to classify banking questions on a laptop.</p><div class="tech">PyTorch · PEFT · Transformers</div></a></div></section>
 
-<section id="decisions"><small>03 / Engineering decisions</small>
+<section id="decisions"><small>04 / Engineering decisions</small>
 
-<h2>Why I’d use logistic regression</h2>
-<div class="detail"><div><p>For banking questions, logistic regression on embeddings identified the correct topic 90.1% of the time in 3 ms per question. On the same laptop, the model fine-tuned with LoRA reached 85.1% in 62 ms.</p><a href="small-model-intents.html">See the comparison ↗</a></div>
-<div class="plot"><small>Banking77 · accuracy and time per question</small>
-<div>Base <b>19.3% · 61 ms</b><i style="width:19.3%"></i></div><div>LoRA <b>85.1% · 62 ms</b><i style="width:85.1%"></i></div><div>Logistic regression <b>90.1% · 3 ms</b><i style="width:90.1%"></i></div></div></div></section>
+<h2>Three choices and what they replaced</h2><div class="cards">
+<a class="card" href="eclusa.html">
+<h3>Check before the write, not after ↗</h3><p>In Eclusa, an invalid configuration stops before the run and a blocking quality rule stops the load before the write. When the check comes later, bad data is already in the table.</p><div class="tech">Instead of · checks after loading</div></a>
+<a class="card" href="incident-agent.html">
+<h3>An action log beside the saved state ↗</h3><p>With saved state alone, four of 29 interrupted agent runs created duplicate tickets. With the action log, all 29 matched an uninterrupted run.</p><div class="tech">Instead of · saved state alone</div></a>
+<a class="card" href="small-model-intents.html">
+<h3>Logistic regression, not fine-tuning ↗</h3><p>On banking questions, logistic regression on embeddings reached 90.1% accuracy in 3 ms per question. The model fine-tuned with LoRA reached 85.1% in 62 ms on the same laptop.</p><div class="tech">Instead of · fine-tuning with LoRA</div></a></div></section>
 
-<section class="work"><small>04 / How I work</small>
+<section class="work"><small>05 / How I work</small>
 <h2>What I check before trusting a result</h2>
 <p>At Aule Data, I check whether sources measure the same thing before combining them. In my AI projects, I compare each approach with a simpler alternative and document where it fails.</p>
-<div class="links"><a href="precos-medicamentos-brasil.html"><img alt="" src="assets/airflow.png">Procurement with Airflow ↗</a><a href="hora-limpa.html"><img alt="" src="assets/databricks.png">Energy with Databricks ↗</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo?tab=repositories">Public repositories ↗</a><a href="https://github.com/arthurberquo?tab=overview">GitHub activity ↗</a></div></section></main>
+<div class="links"><a href="precos-medicamentos-brasil.html"><img alt="" src="assets/airflow.png">Procurement with Airflow ↗</a><a href="hora-limpa.html"><img alt="" src="assets/databricks.png">Energy with Databricks ↗</a><a href="https://github.com/arthurberquo?tab=repositories">Public repositories ↗</a><a href="https://github.com/arthurberquo?tab=overview">GitHub activity ↗</a></div></section></main>
 
 <footer id="contact"><div><small>Contact</small>
 <h2>Have a data or AI project in mind?</h2>

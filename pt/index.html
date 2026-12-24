@@ -3,31 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arthur Berquó | Engenheiro de dados e IA</title>
-<meta name="description" content="Arthur Berquó, engenheiro de dados e IA e fundador da Aule Data. Conheça três estudos com dados públicos e seis projetos de IA com código e resultados.">
+<title>Arthur Berquó | Arquiteto e engenheiro de dados e IA</title>
+<meta name="description" content="Arthur Berquó, arquiteto e engenheiro de dados e IA, fundador da Aule Data. Uma plataforma de dados, três estudos com dados públicos e seis projetos de IA.">
 <link rel="canonical" href="https://arthurberquo.github.io/pt/">
 <link rel="alternate" hreflang="en" href="https://arthurberquo.github.io/">
 <link rel="alternate" hreflang="pt-BR" href="https://arthurberquo.github.io/pt/">
-<meta property="og:title" content="Arthur Berquó | Engenheiro de dados e IA">
-<meta property="og:description" content="Arthur Berquó, engenheiro de dados e IA e fundador da Aule Data. Conheça três estudos com dados públicos e seis projetos de IA com código e resultados.">
+<link rel="alternate" hreflang="x-default" href="https://arthurberquo.github.io/">
+<meta property="og:title" content="Arthur Berquó | Arquiteto e engenheiro de dados e IA">
+<meta property="og:description" content="Arthur Berquó, arquiteto e engenheiro de dados e IA, fundador da Aule Data. Uma plataforma de dados, três estudos com dados públicos e seis projetos de IA.">
 <meta property="og:url" content="https://arthurberquo.github.io/pt/">
-<meta property="og:image" content="https://arthurberquo.github.io/og.png">
+<meta property="og:image" content="https://arthurberquo.github.io/og-pt.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="../style.css">
 <script src="../site.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Arthur Berquó","url":"https://arthurberquo.github.io/pt/","jobTitle":"Arquiteto e engenheiro de dados e IA","address":{"@type":"PostalAddress","addressLocality":"Florianópolis","addressCountry":"BR"},"sameAs":["https://www.linkedin.com/in/arthur-masera-berquo/","https://github.com/arthurberquo"]}</script>
 </head>
-<body><div class="wrap">
+<body><a class="skip" href="#main">Ir para o conteúdo</a><div class="wrap">
 <header><a class="brand" href="index.html"><img src="../assets/arthur-berquo.svg" width="198" height="40" alt="Arthur Berquó"></a>
-<nav><a href="#data">Dados</a><a href="#projects">IA</a><a href="#contact">Contato</a>
+<nav><a href="#platform">Plataforma</a><a href="#data">Dados</a><a href="#projects">IA</a><a href="#contact">Contato</a>
 <a class="language" href="../index.html" hreflang="en">EN</a></nav></header>
-<main>
+<main id="main">
 <section class="hero">
-<div><small>Engenheiro de dados e IA</small>
+<div><small>Arquiteto e engenheiro de dados e IA</small>
 <h1>Arthur <br>Berquó<span>.</span></h1><p>Construo plataformas de dados e testo sistemas de IA. Meço onde eles erram, quanto tempo levam e quando uma solução mais simples funciona melhor.</p>
 <p>Fundador da <a href="https://auledata.com.br/">Aule Data ↗</a> · Florianópolis, Brasil</p>
-<div class="links"><a class="primary" href="#data">Ver projetos ↓</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a></div></div>
+<div class="links"><a class="primary" href="#platform">Ver projetos ↓</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a></div></div>
 <div class="demo pipeline">
 <h2>Compras públicas de medicamentos</h2>
 <div class="flow">
@@ -36,16 +38,22 @@
 <button data-value="O painel compara os 563.881 registros válidos por produto, embalagem e ano." aria-pressed="false">03 · Análise</button></div>
 <output aria-live="polite">O Airflow coleta os preços de medicamentos na API do Compras.gov.br.</output>
 <a href="precos-medicamentos-brasil.html">Explorar o estudo ↗</a></div></section>
-<section id="data"><small>01 / Aule Data</small>
+<section id="platform"><small>01 / Aule Data</small>
+
+<h2>Plataforma de dados</h2>
+<div class="detail"><div><p>A Eclusa, by Aule, é uma plataforma de ingestão governada para Databricks. O engenheiro registra uma linha de configuração por dataset em vez de escrever um pipeline para cada fonte. O motor valida a linha, carrega os dados e registra cada execução dentro do workspace do cliente.</p><p>A versão 2.0 está em validação com design partners.</p><a href="eclusa.html">Ver como foi desenhada ↗</a></div>
+<div class="plot config"><small>Um dataset · configuração declarada</small>
+<dl><div><dt>source.format</dt><dd>csv</dd></div><div><dt>load.strategy</dt><dd>merge</dd></div><div><dt>quality.severity</dt><dd>fail</dd></div></dl></div></div></section>
+<section id="data"><small>02 / Aule Data</small>
 
 <h2>Pesquisas com dados públicos</h2><div class="cards">
 <a class="card" href="hora-limpa.html">
-<h3>Emissões da geração elétrica ↗</h3><div class="number">19 mi <span>registros de geração elétrica</span></div><p>Comparamos como a intensidade de carbono varia ao longo do dia em 12 regiões do Brasil e dos EUA.</p><div class="tech">Databricks · Lakeflow · Genie</div></a>
+<h3>Emissões da geração elétrica ↗</h3><div class="number">12,1× <span>emissões médias por kWh, Meio-Oeste dos EUA em relação ao Nordeste do Brasil</span></div><p>Usamos 19 milhões de registros de geração para comparar como a intensidade de carbono varia ao longo do dia em 12 regiões do Brasil e dos EUA.</p><div class="tech">Databricks · Lakeflow · Genie</div></a>
 <a class="card" href="precos-medicamentos-brasil.html">
-<h3>Preços de medicamentos ↗</h3><div class="number">572 mil <span>registros coletados</span></div><p>Investigamos quanto os preços extremos influenciam a comparação entre compras públicas.</p><div class="tech">Airflow · PostgreSQL · dbt · Docker</div></a>
+<h3>Preços de medicamentos ↗</h3><div class="number">70,8% <span>dos preços acima de 1.000 vezes a mediana indicavam uma única unidade</span></div><p>Coletamos 572 mil registros de compras públicas e investigamos quanto os preços extremos influenciam a comparação.</p><div class="tech">Airflow · PostgreSQL · dbt · Docker</div></a>
 <a class="card" href="saneamento-saude-brasil.html">
-<h3>Esgoto e internações no SUS ↗</h3><div class="number">5.570 <span>municípios brasileiros</span></div><p>Cruzamos dados do SUS e do Censo para comparar taxas de internação dentro de cada região.</p><div class="tech">Python · DATASUS · IBGE</div></a></div></section>
-<section id="projects"><small>02 / Projetos pessoais</small>
+<h3>Esgoto e internações no SUS ↗</h3><div class="number">375 vs 80 <span>internações por 100 mil habitantes no Nordeste em 2024, menor e maior cobertura de esgoto</span></div><p>Cruzamos dados do SUS e do Censo de 5.570 municípios para comparar taxas de internação dentro de cada região.</p><div class="tech">Python · DATASUS · IBGE</div></a></div></section>
+<section id="projects"><small>03 / Projetos pessoais</small>
 
 <h2>Engenharia de IA</h2><div class="cards">
 <a class="card" id="rag" href="grounded-docs-rag.html">
@@ -55,26 +63,29 @@
 <a class="card" href="guarded-sql.html">
 <h3>Validação de SQL gerado por IA ↗</h3><div class="number">43/43 <span>consultas de risco bloqueadas no teste</span></div><p>Comparei um filtro de palavras com a análise da estrutura de cada consulta antes da execução.</p><div class="tech">sqlglot · DuckDB · FastAPI</div></a>
 <a class="card" href="semantic-cache.html">
-<h3>Cache semântico ↗</h3><div class="number">1,0% <span>de erros no total de solicitações</span></div><p>Medi quantas chamadas ao modelo consegui evitar ao reutilizar respostas para perguntas semelhantes.</p><div class="tech">NumPy · SQLite · FastAPI</div></a>
+<h3>Cache semântico ↗</h3><div class="number">32,7% <span>das chamadas ao modelo evitadas, com 1,0% de erros</span></div><p>Medi quantas chamadas ao modelo consegui evitar ao reutilizar respostas para perguntas semelhantes.</p><div class="tech">NumPy · SQLite · FastAPI</div></a>
 <a class="card" href="evals-from-logs.html">
-<h3>Testes com perguntas reais ↗</h3><div class="number">27/40 <span>versões com falhas detectadas</span></div><p>Comparei duas formas de escolher 100 perguntas para detectar falhas em temas pouco frequentes.</p><div class="tech">scikit-learn · Embeddings</div></a>
+<h3>Testes com perguntas reais ↗</h3><div class="number">27/40 <span>versões com falhas detectadas, contra 24 na amostra aleatória</span></div><p>Comparei duas formas de escolher 100 perguntas para detectar falhas em temas pouco frequentes.</p><div class="tech">scikit-learn · Embeddings</div></a>
 <a class="card" href="small-model-intents.html">
 <h3>Ajuste fino ou regressão logística? ↗</h3><div class="number">90,1% <span>de acerto com regressão logística</span></div><p>Comparei o tempo de resposta e o acerto de três modelos ao classificar perguntas bancárias em um notebook.</p><div class="tech">PyTorch · PEFT · Transformers</div></a></div></section>
 
-<section id="decisions"><small>03 / Decisões de engenharia</small>
+<section id="decisions"><small>04 / Decisões de engenharia</small>
 
-<h2>Por que eu usaria regressão logística</h2>
-<div class="detail"><div><p>Para identificar o assunto de uma pergunta bancária, a regressão logística com embeddings acertou 90,1% dos casos e levou 3 ms por pergunta. Com LoRA, o modelo ajustado acertou 85,1% e levou 62 ms no mesmo notebook.</p><a href="small-model-intents.html">Ver a comparação ↗</a></div>
-<div class="plot"><small>Banking77 · acerto e tempo por pergunta</small>
-<div>Base <b>19,3% · 61 ms</b><i style="width:19.3%"></i></div><div>LoRA <b>85,1% · 62 ms</b><i style="width:85.1%"></i></div><div>Regressão logística <b>90,1% · 3 ms</b><i style="width:90.1%"></i></div></div></div></section>
+<h2>Três escolhas e o que elas substituíram</h2><div class="cards">
+<a class="card" href="eclusa.html">
+<h3>Verificar antes da escrita, e não depois ↗</h3><p>Na Eclusa, uma configuração inválida para antes da execução, e uma regra de qualidade bloqueante interrompe a carga antes da escrita. Quando a verificação vem depois, o dado ruim já está na tabela.</p><div class="tech">Em vez de · verificar depois da carga</div></a>
+<a class="card" href="incident-agent.html">
+<h3>Registro de ações junto do estado salvo ↗</h3><p>Com apenas o estado salvo, quatro das 29 execuções interrompidas do agente duplicaram chamados. Com o registro de ações, as 29 reproduziram o resultado de uma execução sem interrupção.</p><div class="tech">Em vez de · só o estado salvo</div></a>
+<a class="card" href="small-model-intents.html">
+<h3>Regressão logística, e não ajuste fino ↗</h3><p>Em perguntas bancárias, a regressão logística com embeddings acertou 90,1% dos casos em 3 ms por pergunta. O modelo ajustado com LoRA acertou 85,1% em 62 ms no mesmo notebook.</p><div class="tech">Em vez de · ajuste fino com LoRA</div></a></div></section>
 
-<section class="work"><small>04 / Como trabalho</small>
+<section class="work"><small>05 / Como trabalho</small>
 <h2>O que verifico antes de confiar no resultado</h2>
 <p>Na Aule Data, confiro se as fontes medem a mesma coisa antes de combinar os dados. Nos meus projetos de IA, comparo cada solução com uma alternativa mais simples e registro em quais casos ela falha.</p>
-<div class="links"><a href="precos-medicamentos-brasil.html"><img alt="" src="../assets/airflow.png">Compras com Airflow ↗</a><a href="hora-limpa.html"><img alt="" src="../assets/databricks.png">Energia com Databricks ↗</a><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo?tab=repositories">Repositórios públicos ↗</a><a href="https://github.com/arthurberquo?tab=overview">Atividade no GitHub ↗</a></div></section></main>
+<div class="links"><a href="precos-medicamentos-brasil.html"><img alt="" src="../assets/airflow.png">Compras com Airflow ↗</a><a href="hora-limpa.html"><img alt="" src="../assets/databricks.png">Energia com Databricks ↗</a><a href="https://github.com/arthurberquo?tab=repositories">Repositórios públicos ↗</a><a href="https://github.com/arthurberquo?tab=overview">Atividade no GitHub ↗</a></div></section></main>
 
 <footer id="contact"><div><small>Contato</small>
-<h2>Quer conversar sobre dados ou IA?</h2>
+<h2>Tem um projeto de dados ou IA em mente?</h2>
 <a href="mailto:contato@auledata.com.br">contato@auledata.com.br ↗</a></div>
 <div class="links"><a href="https://www.linkedin.com/in/arthur-masera-berquo/">LinkedIn ↗</a><a href="https://github.com/arthurberquo">GitHub ↗</a><a download href="../arthur-pt.pdf">Perfil em PDF ↓</a></div></footer>
 </div></body></html>
